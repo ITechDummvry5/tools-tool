@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Search Builder</title>
+<style>
+:root{--bg:#000;--tx:#fff;--bd:color-mix(in srgb,var(--bg),var(--tx) 18%);--mu:color-mix(in srgb,var(--tx),var(--bg) 50%);--hv:color-mix(in srgb,var(--bg),var(--tx) 8%)}
+:root.l{--bg:#fff;--tx:#000}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.4 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx)}
+button,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--bd);padding:14px 10px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--bd)}}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.hd b{letter-spacing:.1em;font-size:11px}
+.lb{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);padding:0 4px;margin-bottom:5px;display:flex;justify-content:space-between}
+.cols{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--bd);cursor:pointer;padding:0}
+.dot.on{outline:2px solid var(--tx);outline-offset:2px}
+.cin{width:calc(100% - 8px);margin:8px 4px 0;padding:5px 8px;background:transparent;border:1px solid var(--bd);border-radius:7px}
+.nv{display:flex;justify-content:space-between;align-items:center;width:100%;padding:4px 8px;border:0;background:none;border-radius:6px;cursor:pointer;text-align:left}
+.nv:hover{background:var(--hv)}
+.nv.act{background:var(--tx);color:var(--bg)}
+.nv i{font-style:normal;font-size:10px;border:1px solid currentColor;border-radius:9px;padding:0 5px}
+.t{border:1px solid var(--bd);background:none;border-radius:7px;padding:4px 10px;cursor:pointer}
+.t:hover{border-color:var(--tx)}
+main{padding:0 22px 40px;min-width:0;max-width:960px}
+.bar{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:2}
+.qb{display:flex;flex-wrap:wrap;gap:5px;align-items:center;border:1px solid var(--bd);background:var(--hv);border-radius:10px;padding:7px 10px;min-height:42px}
+.qb:focus-within{border-color:var(--tx)}
+.tag{background:var(--tx);color:var(--bg);border-radius:6px;padding:2px 8px;cursor:pointer;border:0}
+.tag::after{content:" \00d7";opacity:.5}
+#free{flex:1;min-width:150px;border:0;background:none;outline:0;padding:3px}
+.row2{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
+.src{border:1px solid var(--bd);border-radius:99px;padding:3px 11px;text-decoration:none;color:var(--tx)}
+.src:hover{border-color:var(--tx)}
+.src.p{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.sp{flex:1}
+.qs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0 4px;color:var(--mu)}
+.qs button{border:1px dashed var(--bd);background:none;border-radius:99px;padding:2px 10px;cursor:pointer}
+.qs button:hover{border-color:var(--tx);color:var(--tx)}
+.ph{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;gap:10px}
+.ph h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.ph input{width:170px;padding:5px 10px;border:1px solid var(--bd);border-radius:99px;background:none;outline:0}
+.ph input:focus{border-color:var(--tx)}
+.s{display:none;margin-bottom:18px}
+.s.act,.flt .s{display:block}
+.flt .s.e{display:none}
+.s h2{margin:0 0 8px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);font-weight:600;display:none}
+.flt .s h2{display:block}
+.ch{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--bd);background:none;border-radius:9px;padding:7px 13px;cursor:pointer;font-size:13.5px}
+.chip:hover{border-color:var(--tx);background:var(--hv)}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.chip.hide{display:none}
+.ca{font-style:normal;opacity:.45}
+.nx{display:flex;justify-content:space-between;margin-top:26px}
+.flt .nx{display:none}
+.note{color:var(--mu);font-size:11.5px;margin-top:10px}
+</style></head><body>
+<div class="app">
+<aside>
+ <div class="hd"><b>PHOTO SEARCH</b><button class="t" id="th">B/W</button></div>
+ <div>
+  <div class="lb"><span>Color</span><span id="cn"></span></div>
+  <div class="cols" id="cols"></div>
+  <input class="cin" id="cc" placeholder="custom, e.g. hot pink">
+ </div>
+ <div id="nav"></div>
+</aside>
+<main>
+ <div class="bar">
+  <div class="qb" id="qb"><input id="free" placeholder="Pick options or type words… Enter to search"></div>
+  <div class="row2" id="src"><span class="sp"></span><button class="t" id="cp">Copy</button><button class="t" id="cl">Clear</button></div>
+  <div class="qs"><span>Quick start</span><span id="qs" style="display:contents"></span></div>
+ </div>
+ <div class="ph"><h1 id="pt"></h1><input id="f" placeholder="Filter all options…"></div>
+ <div id="cats"></div>
+ <div class="nx"><button class="t" id="pv">← Back</button><button class="t" id="nx">Next →</button></div>
+ <div class="note">Chips marked “(color)” take the color you pick on the left.</div>
+</main>
+</div>
+<script>
+const CATS={
+'Subject':['model','product','portrait','fashion','food','car','perfume bottle','shoes','watch','jewelry','skincare product','architecture','landscape'],
+'Gender':['female','male','non-binary'],
+'Age':['young adult','middle aged','senior'],
+'Pose':['standing','sitting','walking','leaning','laying down','jumping','looking at camera','looking away','over the shoulder','hands on face','arms crossed'],
+'Expression':['smiling','serious','laughing','eyes closed','candid','confident','moody','surprised'],
+'Outfit':['streetwear','suit','dress','hoodie','leather jacket','sunglasses','sportswear','denim','all black','all white','traditional'],
+'Shot':['close up','extreme close up','medium shot','full body','half body','headshot','detail shot','macro','wide shot'],
+'View':['bird view','top view','flat lay','low angle','high angle','eye level','side view','back view','front view','three quarter view','worm’s eye view'],
+'Camera':['35mm lens','50mm lens','85mm portrait lens','wide angle lens','telephoto lens','fisheye lens','shallow depth of field','bokeh','DSLR','film camera','polaroid','drone shot'],
+'Composition':['centered','rule of thirds','symmetrical','negative space','leading lines','framing','minimal composition','tight crop'],
+'Lighting':['{c} gel lighting','{c} neon lighting','{c} rim light','{c} backlight','{c} strobe flash','{c} split lighting','{c} volumetric light','cinematic lighting','studio lighting','golden hour','soft light','hard flash','dramatic shadow'],
+'Effect':['{c} duotone','{c} light leak','{c} glow','{c} tint','{c} color grading','{c} lens flare','{c} smoke','film grain','motion blur','bloom','halftone','chromatic aberration','glitch','vignette','double exposure','long exposure'],
+'Style':['dark moody','editorial','minimal','cyberpunk','vaporwave','retro 90s','luxury','streetwear','dreamy','high contrast','black and white','surreal'],
+'Location':['studio','street','rooftop','beach','forest','desert','city night','cafe','interior','window light','pool','car interior'],
+'Background':['studio backdrop','gradient background','black background','white background','blurred background','floating objects','{c} background'],
+'Material':['glass','metal','chrome','leather','fabric','water droplets','wet skin','smoke','glossy','matte'],
+'Time / Weather':['sunrise','blue hour','night','overcast','foggy','rainy','snowy','sunny'],
+'Format':['vertical','horizontal','square','4k','high resolution','transparent background','wallpaper','mockup']
+};
+const GROUPS={'Who':['Subject','Gender','Age','Pose','Expression','Outfit'],'Camera':['Shot','View','Camera','Composition'],'Look':['Lighting','Effect','Style'],'Scene':['Location','Background','Material','Time / Weather','Format']};
+const ORDER=Object.values(GROUPS).flat();
+const COLORS={red:'#ef4444',orange:'#f97316',yellow:'#facc15',green:'#22c55e',teal:'#14b8a6',blue:'#3b82f6',purple:'#8b5cf6',pink:'#ec4899',white:'#ffffff',black:'#000000'};
+const SITES=[['Google Images',q=>'https://www.google.com/search?tbm=isch&q='+q],['Google',q=>'https://www.google.com/search?q='+q],['Pexels',q=>'https://www.pexels.com/search/'+q+'/'],['Unsplash',(q,r)=>'https://unsplash.com/s/photos/'+encodeURIComponent(r.replace(/\s+/g,'-'))],['Magnific',q=>'https://www.magnific.com/search?query='+q],['Pixabay',q=>'https://pixabay.com/images/search/'+q+'/'],['StockSnap',q=>'https://stocksnap.io/search/'+q],['Openverse',q=>'https://openverse.org/search/image?q='+q]];
+const PRE=[['Portrait editorial',{Subject:['portrait'],Shot:['close up'],Camera:['85mm portrait lens','bokeh'],Lighting:['soft light'],Style:['editorial']}],
+['Red gel portrait',{Subject:['portrait'],Lighting:['{c} gel lighting'],Effect:['film grain'],Style:['dark moody']},'red'],
+['Product hero',{Subject:['product'],View:['front view'],Lighting:['studio lighting'],Background:['gradient background'],Material:['glossy']}],
+['Street fashion',{Subject:['fashion'],Outfit:['streetwear'],Shot:['full body'],Location:['street'],Lighting:['golden hour']}],
+['Neon night',{Location:['city night'],Lighting:['{c} neon lighting','cinematic lighting'],Style:['cyberpunk']},'blue'],
+['Flat lay',{Subject:['product'],View:['flat lay'],Lighting:['soft light'],Background:['white background']}]];
+const $=id=>document.getElementById(id),sel={},btns=[],cnt={},navB={},secs={};let col='',cTxt='',cChip='',act=ORDER[0];
+const Q={q:''};
+Object.entries(CATS).forEach(([n,items])=>{
+ sel[n]=new Set();
+ const s=document.createElement('div');s.className='s';s.innerHTML=`<h2>${n}</h2><div class="ch"></div>`;secs[n]=s;
+ items.forEach(it=>{const b=document.createElement('button');b.className='chip';b.dataset.raw=it;b.dataset.cat=n;
+  b.onclick=()=>{sel[n].has(it)?sel[n].delete(it):sel[n].add(it);build()};s.lastChild.append(b);btns.push(b)});
+ $('cats').append(s);
+});
+Object.entries(GROUPS).forEach(([g,ns])=>{
+ const l=document.createElement('div');l.className='lb';l.style.marginTop='6px';l.textContent=g;$('nav').append(l);
+ ns.forEach(n=>{const v=document.createElement('button');v.className='nv';v.innerHTML=`<span>${n}</span><i hidden></i>`;v.onclick=()=>{$('f').value='';show(n)};$('nav').append(v);navB[n]=v;cnt[n]=v.lastChild});
+});
+function show(n){act=n;$('pt').textContent=n;
+ Object.entries(secs).forEach(([k,s])=>s.classList.toggle('act',k===n));
+ Object.entries(navB).forEach(([k,v])=>v.classList.toggle('act',k===n));
+ const i=ORDER.indexOf(n);$('pv').style.visibility=i?'visible':'hidden';$('nx').style.visibility=i<ORDER.length-1?'visible':'hidden';
+ filt()}
+function filt(){const v=$('f').value.trim().toLowerCase();document.body.classList.toggle('flt',!!v);
+ if(v)$('pt').textContent='Results';else $('pt').textContent=act;
+ Object.values(secs).forEach(s=>{let any=false;s.querySelectorAll('.chip').forEach(c=>{const m=!v||c.textContent.toLowerCase().includes(v);c.classList.toggle('hide',!m);if(m)any=true});s.classList.toggle('e',!any)})}
+$('f').oninput=filt;
+$('pv').onclick=()=>show(ORDER[ORDER.indexOf(act)-1]);$('nx').onclick=()=>show(ORDER[ORDER.indexOf(act)+1]);
+Object.entries(COLORS).forEach(([n,h])=>{const b=document.createElement('button');b.className='dot';b.title=n;b.style.background=h;b.dataset.n=n;b.onclick=()=>{cChip=cChip===n?'':n;$('cc').value='';cTxt='';build()};$('cols').append(b)});
+$('cc').oninput=e=>{cTxt=e.target.value.trim();build()};
+SITES.forEach(([n],i)=>{const a=document.createElement('a');a.className='src'+(i?'':' p');a.target='_blank';a.rel='noopener';a.textContent=n+' ↗';$('src').insertBefore(a,$('src').querySelector('.sp'))});
+PRE.forEach(([n,m,c])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{Object.values(sel).forEach(s=>s.clear());Object.entries(m).forEach(([k,a])=>a.forEach(x=>sel[k].add(x)));if(c){cChip=c;cTxt='';$('cc').value=''}build()};$('qs').append(b)});
+function go(){if(Q.q)window.open(SITES[0][1](encodeURIComponent(Q.q),Q.q),'_blank')}
+$('free').oninput=build;$('free').onkeydown=e=>{if(e.key==='Enter')go()};
+function build(){
+ col=cTxt||cChip;$('cn').textContent=col;
+ btns.forEach(b=>{b.classList.toggle('on',sel[b.dataset.cat].has(b.dataset.raw));const r=b.dataset.raw;b.innerHTML=r.includes('{c}')?r.replace('{c}',col||'<i class="ca">(color)</i>'):r});
+ document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('on',d.dataset.n===cChip&&!cTxt));
+ const parts=[];const aware=Object.values(sel).some(z=>[...z].some(x=>x.includes('{c}')));
+ Object.keys(CATS).forEach(n=>{
+  sel[n].forEach(x=>parts.push({t:x.replace('{c} ',col?col+' ':''),rm:()=>{sel[n].delete(x);build()}}));
+  if(n==='Effect'&&col&&!aware)parts.push({t:col,rm:()=>{cChip=cTxt='';$('cc').value='';build()}});
+ });
+ document.querySelectorAll('#qb .tag').forEach(t=>t.remove());
+ parts.forEach(p=>{const t=document.createElement('button');t.className='tag';t.textContent=p.t;t.onclick=p.rm;$('qb').insertBefore(t,$('free'))});
+ const f=$('free').value.trim();
+ const q=parts.map(p=>p.t).concat(f?[f]:[]).join(' ');Q.q=q;
+ const e=encodeURIComponent(q);
+ document.querySelectorAll('#src .src').forEach((a,i)=>{a.href=q?SITES[i][1](e,q):'#';a.style.opacity=q?1:.4});
+ Object.keys(CATS).forEach(n=>{const c=cnt[n],k=sel[n].size;c.hidden=!k;c.textContent=k});
+}
+$('cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(Q.q);
+$('cl').onclick=()=>{Object.values(sel).forEach(s=>s.clear());cChip=cTxt='';$('cc').value='';$('free').value='';build()};
+const root=document.documentElement;
+$('th').onclick=()=>{root.classList.toggle('l');try{localStorage.setItem('psbl',root.classList.contains('l')?1:0)}catch(e){}};
+try{if(localStorage.getItem('psbl')==='1')root.classList.add('l')}catch(e){}
+build();show(act);
+</script></body></html>
