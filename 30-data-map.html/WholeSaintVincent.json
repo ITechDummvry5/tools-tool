@@ -1,0 +1,2081 @@
+[
+  {
+    "id": "lucz1b8",
+    "name": "SVCC Portal",
+    "kind": "page",
+    "fields": [],
+    "open": true,
+    "to": [],
+    "shots": []
+  },
+  {
+    "id": "xozzw70",
+    "name": "System Administration",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "9089lkf",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "xozzw70",
+    "to": []
+  },
+  {
+    "id": "q3drisk",
+    "name": "AI Management",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "xozzw70",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "54etp56",
+    "name": "AI Chatbot",
+    "kind": "page",
+    "fields": [],
+    "p": "q3drisk",
+    "to": []
+  },
+  {
+    "id": "f1pxbep",
+    "name": "AI Audit Log",
+    "kind": "page",
+    "fields": [],
+    "p": "q3drisk",
+    "to": []
+  },
+  {
+    "id": "yt9g4nv",
+    "name": "AI Usage",
+    "kind": "page",
+    "fields": [],
+    "p": "q3drisk",
+    "to": []
+  },
+  {
+    "id": "w7flyh5",
+    "name": "Online Payment",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "xozzw70",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "xmks035",
+    "name": "Payment Gateways",
+    "kind": "page",
+    "fields": [],
+    "p": "w7flyh5",
+    "to": []
+  },
+  {
+    "id": "75jveg8",
+    "name": "Payment Inquiry Mode",
+    "kind": "page",
+    "fields": [],
+    "p": "w7flyh5",
+    "to": []
+  },
+  {
+    "id": "sog5ry6",
+    "name": "Online Payment Operations",
+    "kind": "page",
+    "fields": [],
+    "p": "w7flyh5",
+    "to": []
+  },
+  {
+    "id": "72xd74f",
+    "name": "Payment Logs",
+    "kind": "page",
+    "fields": [],
+    "p": "w7flyh5",
+    "to": []
+  },
+  {
+    "id": "cud7r0d",
+    "name": "Test Transactions",
+    "kind": "page",
+    "fields": [],
+    "p": "w7flyh5",
+    "to": []
+  },
+  {
+    "id": "c7i4hvz",
+    "name": "Data & Performance",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "xozzw70",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "g00nqjc",
+    "name": "Performance Test",
+    "kind": "page",
+    "fields": [],
+    "p": "c7i4hvz",
+    "to": []
+  },
+  {
+    "id": "nyc4cks",
+    "name": "Data Management",
+    "kind": "page",
+    "fields": [],
+    "p": "c7i4hvz",
+    "to": []
+  },
+  {
+    "id": "zs6h6mj",
+    "name": "Migration Wizard",
+    "kind": "page",
+    "fields": [],
+    "p": "c7i4hvz",
+    "to": []
+  },
+  {
+    "id": "3h8bfzp",
+    "name": "Logs",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "xozzw70",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "wso34vi",
+    "name": "Security Logs",
+    "kind": "page",
+    "fields": [],
+    "p": "3h8bfzp",
+    "to": []
+  },
+  {
+    "id": "uyvdmp4",
+    "name": "API Logs",
+    "kind": "page",
+    "fields": [],
+    "p": "3h8bfzp",
+    "to": []
+  },
+  {
+    "id": "3xvyspu",
+    "name": "Administration",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "9gmmy7b",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "4tbx1t2",
+    "name": "School Information",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "gstego0",
+    "name": "Users",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "0rpc5jy",
+    "name": "Approval Administration",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "lhu67ff",
+    "name": "Module Management",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "d863ki5",
+    "name": "Feature Settings",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "7ykccku",
+    "name": "Chat Management",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "0sipe1m",
+    "name": "School Email Accounts",
+    "kind": "page",
+    "fields": [],
+    "p": "3xvyspu",
+    "to": []
+  },
+  {
+    "id": "23od1l9",
+    "name": "Notification",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "3seigav",
+    "name": "Notification Settings",
+    "kind": "page",
+    "fields": [],
+    "p": "23od1l9",
+    "to": []
+  },
+  {
+    "id": "6dte5ll",
+    "name": "Chat",
+    "kind": "page",
+    "fields": [],
+    "p": "23od1l9",
+    "to": []
+  },
+  {
+    "id": "83tmyk6",
+    "name": "Admission",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "xmi4icz",
+    "name": "College Admission",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "83tmyk6",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "m4h3up5",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "xmi4icz",
+    "to": []
+  },
+  {
+    "id": "7xa382f",
+    "name": "Applicants",
+    "kind": "page",
+    "fields": [],
+    "p": "xmi4icz",
+    "to": []
+  },
+  {
+    "id": "hsy4ugj",
+    "name": "Exam Schedules",
+    "kind": "page",
+    "fields": [],
+    "p": "xmi4icz",
+    "to": []
+  },
+  {
+    "id": "5yycsg6",
+    "name": "Evaluations and Surveys",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "83tmyk6",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "knl7nj1",
+    "name": "Service Evaluation",
+    "kind": "page",
+    "fields": [],
+    "p": "5yycsg6",
+    "to": []
+  },
+  {
+    "id": "c7ypdkj",
+    "name": "Needs Assessment Survey",
+    "kind": "page",
+    "fields": [],
+    "p": "5yycsg6",
+    "to": []
+  },
+  {
+    "id": "frdbm4l",
+    "name": "E-Documents",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "83tmyk6",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "vl64w1r",
+    "name": "Data Collection & Processing",
+    "kind": "page",
+    "fields": [],
+    "p": "frdbm4l",
+    "to": []
+  },
+  {
+    "id": "b3phe4b",
+    "name": "Mandatory Drug Testing",
+    "kind": "page",
+    "fields": [],
+    "p": "frdbm4l",
+    "to": []
+  },
+  {
+    "id": "iolkifb",
+    "name": "Incomplete Credentials",
+    "kind": "page",
+    "fields": [],
+    "p": "frdbm4l",
+    "to": []
+  },
+  {
+    "id": "td1t1s9",
+    "name": "Assessment",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "puhdikm",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "td1t1s9",
+    "to": []
+  },
+  {
+    "id": "97m1epu",
+    "name": "Assess Student",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "td1t1s9",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "itob8yp",
+    "name": "College",
+    "kind": "page",
+    "fields": [],
+    "p": "97m1epu",
+    "to": []
+  },
+  {
+    "id": "xnwff25",
+    "name": "Assessment Validity",
+    "kind": "page",
+    "fields": [],
+    "p": "97m1epu",
+    "to": []
+  },
+  {
+    "id": "rrw7a7n",
+    "name": "Assessment History",
+    "kind": "page",
+    "fields": [],
+    "p": "97m1epu",
+    "to": []
+  },
+  {
+    "id": "limf44p",
+    "name": "Fees",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "td1t1s9",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "cki45x3",
+    "name": "College",
+    "kind": "page",
+    "fields": [],
+    "p": "limf44p",
+    "to": []
+  },
+  {
+    "id": "dfusqi5",
+    "name": "College Fee Rate Groups",
+    "kind": "page",
+    "fields": [],
+    "p": "limf44p",
+    "to": []
+  },
+  {
+    "id": "4qo4gb1",
+    "name": "College Payment Terms",
+    "kind": "page",
+    "fields": [],
+    "p": "limf44p",
+    "to": []
+  },
+  {
+    "id": "4hdow4w",
+    "name": "Assessment Policy",
+    "kind": "page",
+    "fields": [],
+    "p": "limf44p",
+    "to": []
+  },
+  {
+    "id": "uf8klfh",
+    "name": "School Term",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "td1t1s9",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "q7gx5f3",
+    "name": "College",
+    "kind": "page",
+    "fields": [],
+    "p": "uf8klfh",
+    "to": []
+  },
+  {
+    "id": "13iqfw1",
+    "name": "Discounts",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "td1t1s9",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "ugekbsn",
+    "name": "Discount Management",
+    "kind": "page",
+    "fields": [],
+    "p": "13iqfw1",
+    "to": []
+  },
+  {
+    "id": "ojubj7d",
+    "name": "Student Discounts",
+    "kind": "page",
+    "fields": [],
+    "p": "13iqfw1",
+    "to": []
+  },
+  {
+    "id": "x1b5pdz",
+    "name": "Accounting",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "5ii86g4",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "x1b5pdz",
+    "to": []
+  },
+  {
+    "id": "i6dmtia",
+    "name": "Student Ledger",
+    "kind": "page",
+    "fields": [],
+    "p": "x1b5pdz",
+    "to": []
+  },
+  {
+    "id": "92jwbru",
+    "name": "Chart of Accounts",
+    "kind": "page",
+    "fields": [],
+    "p": "x1b5pdz",
+    "to": []
+  },
+  {
+    "id": "9ith9qn",
+    "name": "COA Mapping",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "x1b5pdz",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "yzgmv7i",
+    "name": "Account Mapping",
+    "kind": "page",
+    "fields": [],
+    "p": "9ith9qn",
+    "to": []
+  },
+  {
+    "id": "w7inv1o",
+    "name": "Account Mapping (Rate Groups)",
+    "kind": "page",
+    "fields": [],
+    "p": "9ith9qn",
+    "to": []
+  },
+  {
+    "id": "snmiuix",
+    "name": "Payments",
+    "kind": "page",
+    "fields": [],
+    "p": "x1b5pdz",
+    "to": []
+  },
+  {
+    "id": "kfvror2",
+    "name": "Online Payment Operations",
+    "kind": "page",
+    "fields": [],
+    "p": "x1b5pdz",
+    "to": []
+  },
+  {
+    "id": "b1nmfy4",
+    "name": "OR Series",
+    "kind": "page",
+    "fields": [],
+    "p": "x1b5pdz",
+    "to": []
+  },
+  {
+    "id": "8778vs3",
+    "name": "Cashier",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "tg0vil1",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "8778vs3",
+    "to": []
+  },
+  {
+    "id": "t8f5of4",
+    "name": "Payments",
+    "kind": "page",
+    "fields": [],
+    "p": "8778vs3",
+    "to": []
+  },
+  {
+    "id": "8z3ic9h",
+    "name": "OR Series",
+    "kind": "page",
+    "fields": [],
+    "p": "8778vs3",
+    "to": []
+  },
+  {
+    "id": "tb5wkhq",
+    "name": "Cashier Reports",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "8778vs3",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "dytpa7x",
+    "name": "Daily Collection Report",
+    "kind": "page",
+    "fields": [],
+    "p": "tb5wkhq",
+    "to": []
+  },
+  {
+    "id": "jhot18c",
+    "name": "Collection Summary",
+    "kind": "page",
+    "fields": [],
+    "p": "tb5wkhq",
+    "to": []
+  },
+  {
+    "id": "lrhmkz4",
+    "name": "OR Accountability",
+    "kind": "page",
+    "fields": [],
+    "p": "tb5wkhq",
+    "to": []
+  },
+  {
+    "id": "z5vr7yu",
+    "name": "Collection & Deposit Reconciliation",
+    "kind": "page",
+    "fields": [],
+    "p": "tb5wkhq",
+    "to": []
+  },
+  {
+    "id": "os75nrd",
+    "name": "Student",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "zcsuvbq",
+    "name": "Select Student",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "ulhpjbt",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "ip6zj4v",
+    "name": "Enrollment",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "gjcs44n",
+    "name": "Grades",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "h9lqhco",
+    "name": "My Assessment",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "lvh1fjz",
+    "name": "Statement of Account",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "gh1u5vm",
+    "name": "Schedule",
+    "kind": "page",
+    "fields": [],
+    "p": "os75nrd",
+    "to": []
+  },
+  {
+    "id": "xiojui1",
+    "name": "Faculty",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "xb9nvnt",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "xiojui1",
+    "to": []
+  },
+  {
+    "id": "0z9pi11",
+    "name": "My Classes",
+    "kind": "page",
+    "fields": [],
+    "p": "xiojui1",
+    "to": []
+  },
+  {
+    "id": "q80t452",
+    "name": "Exam Permit Roster",
+    "kind": "page",
+    "fields": [],
+    "p": "xiojui1",
+    "to": []
+  },
+  {
+    "id": "gy8584w",
+    "name": "Grade Encoding",
+    "kind": "page",
+    "fields": [],
+    "p": "xiojui1",
+    "to": []
+  },
+  {
+    "id": "tgt70s7",
+    "name": "Correction Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "xiojui1",
+    "to": []
+  },
+  {
+    "id": "9spusae",
+    "name": "Attendance",
+    "kind": "page",
+    "fields": [],
+    "p": "xiojui1",
+    "to": []
+  },
+  {
+    "id": "h3b9nwe",
+    "name": "Dean",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "448j2bf",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "c9tqtc6",
+    "name": "Faculty",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "0g9pd3l",
+    "name": "Student Advising",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "3h2brsv",
+    "name": "Subject Offerings",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "cwmurrc",
+    "name": "Faculty Overload Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "ybfkqwp",
+    "name": "Block Sections",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "mc8utcj",
+    "name": "Section Merge Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "2i2ugnz",
+    "name": "Section Dissolutions",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "l3y3xr1",
+    "name": "Program Shifts",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "crkekkh",
+    "name": "Grade Correction Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "h3b9nwe",
+    "to": []
+  },
+  {
+    "id": "9s77u0z",
+    "name": "Chancellor",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "u871ehe",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "dnepxj6",
+    "name": "Executive Analytics",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "tksjnkt",
+    "name": "Reports",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "2g5s9jc",
+    "name": "Report Templates",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "a78bi5c",
+    "name": "Campus Reporting Settings",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "5vrx4nj",
+    "name": "Campus Comparison",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "71xz8zy",
+    "name": "Approvals",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "9s77u0z",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "mwrq1ph",
+    "name": "Approval Inbox",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "p5pv9zx",
+    "name": "Schedule Review",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "cg7zjl9",
+    "name": "Block Sections",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "gpng05q",
+    "name": "Section Merge Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "0b5vogn",
+    "name": "Section Dissolutions",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "s03350a",
+    "name": "Grade Correction Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "yupzhg7",
+    "name": "Faculty Overload Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "71xz8zy",
+    "to": []
+  },
+  {
+    "id": "630bmc5",
+    "name": "Notifications",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "b8573g7",
+    "name": "Classrooms",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "kn6p8li",
+    "name": "College Faculty",
+    "kind": "page",
+    "fields": [],
+    "p": "9s77u0z",
+    "to": []
+  },
+  {
+    "id": "vee9wpu",
+    "name": "Applicant",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "s35lpor",
+    "name": "Select Applicant",
+    "kind": "page",
+    "fields": [],
+    "p": "vee9wpu",
+    "to": []
+  },
+  {
+    "id": "104ztdj",
+    "name": "My Application",
+    "kind": "page",
+    "fields": [],
+    "p": "vee9wpu",
+    "to": []
+  },
+  {
+    "id": "w4rvpui",
+    "name": "My Profile",
+    "kind": "page",
+    "fields": [],
+    "p": "vee9wpu",
+    "to": []
+  },
+  {
+    "id": "yv129e2",
+    "name": "Documents",
+    "kind": "page",
+    "fields": [],
+    "p": "vee9wpu",
+    "to": []
+  },
+  {
+    "id": "6pjvxup",
+    "name": "Next Steps",
+    "kind": "page",
+    "fields": [],
+    "p": "vee9wpu",
+    "to": []
+  },
+  {
+    "id": "kqmwxnb",
+    "name": "Reports",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "lucz1b8",
+    "open": false,
+    "to": []
+  },
+  {
+    "id": "if3u71h",
+    "name": "Enrollment",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "kqmwxnb",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "7hedapq",
+    "name": "Enrollment Summary",
+    "kind": "page",
+    "fields": [],
+    "p": "if3u71h",
+    "to": []
+  },
+  {
+    "id": "901m2cu",
+    "name": "Enrollment Statistics",
+    "kind": "page",
+    "fields": [],
+    "p": "if3u71h",
+    "to": []
+  },
+  {
+    "id": "hvjeda4",
+    "name": "Daily Enrollment Monitoring",
+    "kind": "page",
+    "fields": [],
+    "p": "if3u71h",
+    "to": []
+  },
+  {
+    "id": "8wwzhxv",
+    "name": "Subject Enrollment Report",
+    "kind": "page",
+    "fields": [],
+    "p": "if3u71h",
+    "to": []
+  },
+  {
+    "id": "akp37wh",
+    "name": "Section/Block List",
+    "kind": "page",
+    "fields": [],
+    "p": "if3u71h",
+    "to": []
+  },
+  {
+    "id": "2q427hc",
+    "name": "Student Reports",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "kqmwxnb",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "6qeefyb",
+    "name": "Master List of Students",
+    "kind": "page",
+    "fields": [],
+    "p": "2q427hc",
+    "to": []
+  },
+  {
+    "id": "0o8pb70",
+    "name": "Student Profile Report",
+    "kind": "page",
+    "fields": [],
+    "p": "2q427hc",
+    "to": []
+  },
+  {
+    "id": "f4iezxl",
+    "name": "Registration Form / COR",
+    "kind": "page",
+    "fields": [],
+    "p": "2q427hc",
+    "to": []
+  },
+  {
+    "id": "a5hf8u0",
+    "name": "Academic History",
+    "kind": "page",
+    "fields": [],
+    "p": "2q427hc",
+    "to": []
+  },
+  {
+    "id": "y35p9o0",
+    "name": "Student Deficiency Report",
+    "kind": "page",
+    "fields": [],
+    "p": "2q427hc",
+    "to": []
+  },
+  {
+    "id": "rgdqu5l",
+    "name": "Academic Reports",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "kqmwxnb",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "d84x66x",
+    "name": "Class List",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "1ums3kb",
+    "name": "Faculty Loading",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "r3at4m4",
+    "name": "Room Utilization",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "78kz3j5",
+    "name": "Schedule Utilization",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "zi2v4wp",
+    "name": "Subject Offering",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "sdaviwk",
+    "name": "Schedule Report",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "kxxwt36",
+    "name": "Grade Reports",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "nc5zzmy",
+    "name": "Dean's List",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "d5j5q3p",
+    "name": "Failed Subjects",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "6j8cat3",
+    "name": "Attendance Report",
+    "kind": "page",
+    "fields": [],
+    "p": "rgdqu5l",
+    "to": []
+  },
+  {
+    "id": "kb8a8ox",
+    "name": "Finance & Accounting",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "kqmwxnb",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "nnryh7f",
+    "name": "Assessment Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "r1pe6mk",
+    "name": "Collection Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "118jg6s",
+    "name": "OR Monitoring",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "tiwvshh",
+    "name": "Accounts Receivable",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "y08vzbr",
+    "name": "Student SOA Balances",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "mw73qxs",
+    "name": "Delinquency Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "uxmvfck",
+    "name": "Uncharged Lab Fee Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "9yc86b5",
+    "name": "Scholarship Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "dx838zq",
+    "name": "Payment History",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "xfoqhuj",
+    "name": "Refund Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "kwbl1cm",
+    "name": "Cashier EOD Report",
+    "kind": "page",
+    "fields": [],
+    "p": "kb8a8ox",
+    "to": []
+  },
+  {
+    "id": "spo0mb0",
+    "name": "Registrar Reports",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "kqmwxnb",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "g7hvesc",
+    "name": "Document Request",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "aodssx6",
+    "name": "Document Tracking",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "bt1unhr",
+    "name": "Student Status (Legacy)",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "qo3xccj",
+    "name": "Adding / Dropping",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "6qjh2p2",
+    "name": "Cross Enrollment",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "bqc0lyy",
+    "name": "Enrollment Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "vtgm8v9",
+    "name": "Student Directory",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "y3ep426",
+    "name": "Student Status Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "htizy6i",
+    "name": "Student Academic Standing",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "o8mrl3u",
+    "name": "Foreign Student Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "7yp1sne",
+    "name": "Scholarship Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "cmdev5n",
+    "name": "Student Residency Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "r710s81",
+    "name": "Change of Program Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "x0czcj1",
+    "name": "Courses Offered Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "ldl5uxb",
+    "name": "Class List",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "m3igk9k",
+    "name": "Promotional List",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "n0qbv53",
+    "name": "Curriculum Management",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "kxtng2i",
+    "name": "Petitioned Courses",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "ss2svrb",
+    "name": "Incomplete Grade Monitoring",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "1daz603",
+    "name": "Unencoded Grades",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "c2ebydu",
+    "name": "Grade Modification Audit",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "samj9up",
+    "name": "Grade Correction Audit",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "cmamg85",
+    "name": "Semestral Report of Grades",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "5rjcpi1",
+    "name": "Transcript of Records",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "rumx01p",
+    "name": "Scholastic Record",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "cbgsy1e",
+    "name": "Certification Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "nt51h61",
+    "name": "List of Graduates",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "wn568zr",
+    "name": "Latin Honors Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "53cwebr",
+    "name": "Graduation Eligibility",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "wrf59u6",
+    "name": "Program Completion Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "t66x9qd",
+    "name": "CHED Enrollment Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "dftl8bq",
+    "name": "TES Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "xvkcaau",
+    "name": "Bureau of Immigration",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "ly0gjat",
+    "name": "PRC Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "lob44iu",
+    "name": "CSC Latin Honors Report",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "92avkib",
+    "name": "Comparative Enrollment",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "it2ag9x",
+    "name": "Enrollment Trend Analysis",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "a1iaxmt",
+    "name": "Student Cohort Tracking",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "haylc53",
+    "name": "Cohort Completion Rate",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "qsmxav1",
+    "name": "Attrition & Dropout Analysis",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "215l34m",
+    "name": "Graduate Outcomes",
+    "kind": "page",
+    "fields": [],
+    "p": "spo0mb0",
+    "to": []
+  },
+  {
+    "id": "qjgmljr",
+    "name": "Administrative Reports",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "kqmwxnb",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "opsa3jo",
+    "name": "Audit Trail",
+    "kind": "page",
+    "fields": [],
+    "p": "qjgmljr",
+    "to": []
+  },
+  {
+    "id": "34v2rhx",
+    "name": "User Access",
+    "kind": "page",
+    "fields": [],
+    "p": "qjgmljr",
+    "to": []
+  },
+  {
+    "id": "srwvgal",
+    "name": "System Usage",
+    "kind": "page",
+    "fields": [],
+    "p": "qjgmljr",
+    "to": []
+  },
+  {
+    "id": "btvry3r",
+    "name": "Registrar",
+    "kind": "dropdown",
+    "fields": [],
+    "open": false,
+    "p": "lucz1b8",
+    "to": []
+  },
+  {
+    "id": "2gjv1wp",
+    "name": "Dashboard",
+    "kind": "page",
+    "fields": [],
+    "p": "btvry3r",
+    "to": []
+  },
+  {
+    "id": "shabapt",
+    "name": "Enrollment",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "amozvy5",
+    "name": "Students",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "shabapt",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "1csfe34",
+    "name": "College Students",
+    "kind": "page",
+    "fields": [],
+    "p": "amozvy5",
+    "to": []
+  },
+  {
+    "id": "7ci4bly",
+    "name": "Advising",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "shabapt",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "aazsuow",
+    "name": "College Enrollment Advising",
+    "kind": "page",
+    "fields": [],
+    "p": "7ci4bly",
+    "to": []
+  },
+  {
+    "id": "j8ikbb0",
+    "name": "Add/Drop Process",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "shabapt",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "dzss2y9",
+    "name": "College Add/Drop Processing",
+    "kind": "page",
+    "fields": [],
+    "p": "j8ikbb0",
+    "to": []
+  },
+  {
+    "id": "4xor4ac",
+    "name": "Approvals & Settings",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "shabapt",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "fykkyer",
+    "name": "Program Shifts",
+    "kind": "page",
+    "fields": [],
+    "p": "4xor4ac",
+    "to": []
+  },
+  {
+    "id": "i8ep4tu",
+    "name": "Conflict Overrides",
+    "kind": "page",
+    "fields": [],
+    "p": "4xor4ac",
+    "to": []
+  },
+  {
+    "id": "mz1f9po",
+    "name": "Academic",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "nu5uomb",
+    "name": "College Curricula",
+    "kind": "page",
+    "fields": [],
+    "p": "mz1f9po",
+    "to": []
+  },
+  {
+    "id": "u8ms1j3",
+    "name": "College Subjects",
+    "kind": "page",
+    "fields": [],
+    "p": "mz1f9po",
+    "to": []
+  },
+  {
+    "id": "z01d38o",
+    "name": "Offerings",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "ajnsucj",
+    "name": "College Offerings",
+    "kind": "page",
+    "fields": [],
+    "p": "z01d38o",
+    "to": []
+  },
+  {
+    "id": "lu3xxsv",
+    "name": "Section Merge Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "z01d38o",
+    "to": []
+  },
+  {
+    "id": "3jdz82t",
+    "name": "Section Dissolutions",
+    "kind": "page",
+    "fields": [],
+    "p": "z01d38o",
+    "to": []
+  },
+  {
+    "id": "6rncs13",
+    "name": "Grades",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "4kqmguj",
+    "name": "College Grade Encoding",
+    "kind": "page",
+    "fields": [],
+    "p": "6rncs13",
+    "to": []
+  },
+  {
+    "id": "1c1zucn",
+    "name": "Report Card",
+    "kind": "page",
+    "fields": [],
+    "p": "6rncs13",
+    "to": []
+  },
+  {
+    "id": "ixkhfcx",
+    "name": "Missing Subjects & Grades",
+    "kind": "page",
+    "fields": [],
+    "p": "6rncs13",
+    "to": []
+  },
+  {
+    "id": "hpudr5h",
+    "name": "Grade Conversion",
+    "kind": "page",
+    "fields": [],
+    "p": "6rncs13",
+    "to": []
+  },
+  {
+    "id": "96h70m1",
+    "name": "Correction Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "6rncs13",
+    "to": []
+  },
+  {
+    "id": "sak14l4",
+    "name": "Records",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "awcs6s6",
+    "name": "Document Requests",
+    "kind": "page",
+    "fields": [],
+    "p": "sak14l4",
+    "to": []
+  },
+  {
+    "id": "n1jou9w",
+    "name": "Document Approvals",
+    "kind": "page",
+    "fields": [],
+    "p": "sak14l4",
+    "to": []
+  },
+  {
+    "id": "rc3rbjr",
+    "name": "Merge Duplicate Records",
+    "kind": "page",
+    "fields": [],
+    "p": "sak14l4",
+    "to": []
+  },
+  {
+    "id": "9wg54lz",
+    "name": "Depts & Programs",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "fp6yhpx",
+    "name": "College Departments",
+    "kind": "page",
+    "fields": [],
+    "p": "9wg54lz",
+    "to": []
+  },
+  {
+    "id": "o65ea3x",
+    "name": "Courses & Programs",
+    "kind": "page",
+    "fields": [],
+    "p": "9wg54lz",
+    "to": []
+  },
+  {
+    "id": "09166xg",
+    "name": "Settings",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "btvry3r",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "k9nfbhy",
+    "name": "School Years",
+    "kind": "page",
+    "fields": [],
+    "p": "09166xg",
+    "to": []
+  },
+  {
+    "id": "lwf3b5u",
+    "name": "Grade Encoding Settings",
+    "kind": "page",
+    "fields": [],
+    "p": "09166xg",
+    "to": []
+  },
+  {
+    "id": "4ycoqih",
+    "name": "Announcements",
+    "kind": "page",
+    "fields": [],
+    "p": "09166xg",
+    "to": []
+  },
+  {
+    "id": "a0b05e2",
+    "name": "College",
+    "kind": "dropdown",
+    "fields": [],
+    "p": "09166xg",
+    "open": true,
+    "to": []
+  },
+  {
+    "id": "b30rbs5",
+    "name": "Enrollment Schedule",
+    "kind": "page",
+    "fields": [],
+    "p": "a0b05e2",
+    "to": []
+  },
+  {
+    "id": "da5ragi",
+    "name": "Grade Encoding Schedule",
+    "kind": "page",
+    "fields": [],
+    "p": "a0b05e2",
+    "to": []
+  },
+  {
+    "id": "7fzbmul",
+    "name": "Add/Drop Schedule",
+    "kind": "page",
+    "fields": [],
+    "p": "a0b05e2",
+    "to": []
+  },
+  {
+    "id": "l28yk90",
+    "name": "Applicant Requirements",
+    "kind": "page",
+    "fields": [],
+    "p": "a0b05e2",
+    "to": []
+  },
+  {
+    "id": "z0nppqu",
+    "name": "Faculty",
+    "kind": "page",
+    "fields": [],
+    "p": "a0b05e2",
+    "to": []
+  },
+  {
+    "id": "b0lyzks",
+    "name": "Classrooms",
+    "kind": "page",
+    "fields": [],
+    "p": "a0b05e2",
+    "to": []
+  }
+]
