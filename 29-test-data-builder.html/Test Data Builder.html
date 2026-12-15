@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Test Data Builder</title>
-<meta name="claude:search" content="Compact monochrome tool for writing step-by-step test data specs for a school management system. A sidebar holds steps such as department, course, curricula, subjects. Each step has a test data tab to define fields and a user interface tab that renders the form live.">
+<title>Seedbed – Test Data Builder</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23111111%22/%3E%3Cg%20transform%3D%22translate%2896%2096%29%20scale%2813.333%29%22%20fill%3D%22none%22%20stroke%3D%22%23FF6A00%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%229%22%20ry%3D%223%22%20/%3E%20%20%3Cpath%20d%3D%22M3%205V19A9%203%200%200%200%2015%2021.84%22%20/%3E%20%20%3Cpath%20d%3D%22M21%205V8%22%20/%3E%20%20%3Cpath%20d%3D%22M21%2012L18%2017H22L19%2022%22%20/%3E%20%20%3Cpath%20d%3D%22M3%2012A9%203%200%200%200%2014.59%2014.87%22%20/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Seedbed is a compact monochrome tool for writing step-by-step test data specs for a school management system. A sidebar holds steps such as department, course, curricula, subjects. Each step has a test data tab to define fields and a user interface tab that renders the form live.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -31,12 +32,64 @@ main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
 #body{flex:1;overflow:auto;padding:12px}
 .sec{max-width:680px;margin-bottom:14px}
 .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start;max-width:1400px}
+.dt>.sec{max-width:none;margin:0;min-width:0}
+.dt>.sec{grid-column:1/-1}
+.dt{gap:0;align-items:stretch}
+.dt>.sec{padding:18px 0;border-top:1px solid var(--line)}
+.dt>.sec:first-child{padding-top:4px;border-top:0}
+.dt>.sec:last-child{padding-bottom:8px}
+.dt .sh{height:26px;margin:0 0 6px}
+.dt .hint{margin:0 0 12px}
+.dt .fch{margin:0 0 14px}
+.dt .fsplit .row{margin:0}
+.dt .fsplit label{margin-bottom:4px}
+.dt .fc:last-child{margin-bottom:0}
+.empty{border:1px dashed var(--line);border-radius:4px;padding:16px;text-align:center;color:var(--mut)}
+.dt .sec.hid>:not(.sh){display:none}
+.dt .sec.hid{padding-bottom:10px}
+.hd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;height:26px;cursor:pointer;color:var(--ac)}
+.hd .i{color:var(--mut)}
+.hd:hover .i{color:var(--fg)}
+.hd:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hd b{text-transform:uppercase;font-weight:700;letter-spacing:.06em;font-size:10px;color:var(--ac)}
+.hd .cnt{font-size:10px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:0 6px;line-height:15px}
+.ut .fsec{display:grid;grid-template-columns:minmax(280px,480px) minmax(0,1fr);gap:24px;align-items:start;margin:0 0 20px}
+.ut .card,.ut .rec{max-width:none}
+.ufr.hid>:not(.sh){display:none}
+.ufr .sh{height:26px;margin:0 0 8px}
+.ufr h3{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);font-weight:700;margin:18px 0 6px}
+@media (max-width:800px){.ut .fsec{grid-template-columns:1fr}}
+.dt .smp{height:auto;min-height:24px;max-height:160px;field-sizing:content;padding:3px 7px;line-height:1.4;resize:vertical;display:block}
+.dt .fsplit .hint{margin:4px 0 0}
+.hd .curf{background:var(--ac);color:#000;border-radius:3px;padding:0 8px;height:18px;line-height:18px;font-size:10px;font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch{cursor:grab}
+.ch.dragging{opacity:.4}
+.ch.over{box-shadow:0 -2px 0 var(--ac)}
+.ch.over.after{box-shadow:0 2px 0 var(--ac)}
+.ch .mv{display:none;width:16px}
+.ch:hover .mv,.ch:focus-within .mv{display:flex}
+.ch .ib[disabled]{opacity:.25;pointer-events:none}
+.dt .fsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start}
+
+@media (max-width:800px){.dt .fsplit{grid-template-columns:1fr;gap:10px}}
+.dt .fc{grid-template-columns:minmax(0,1.3fr) 150px minmax(0,1fr) minmax(0,1fr) auto auto;align-items:end;gap:6px 8px;padding:8px 10px}
+.dt .fc>*{grid-column:1/-1;order:9}
+.dt .fc>.g,.dt .fc>.dv{display:contents}
+.dt .fc>.g>*,.dt .fc>.dv>*{grid-column:auto}
+.dt .fc>.g>:nth-child(1){order:1}.dt .fc>.g>:nth-child(2){order:2}.dt .fc>.g>:nth-child(3){order:5}.dt .fc>.g>:nth-child(4){order:6}
+.dt .fc>.dv>:nth-child(1){order:3}.dt .fc>.dv>:nth-child(2){order:4}
+.dt .fc textarea{height:34px}
+nav h1::before{display:none!important}
+@media (max-width:800px){.dt{grid-template-columns:1fr}.dt>.sec:nth-child(n){grid-column:1/-1}.dt .fc{grid-template-columns:1fr 1fr}.dt .fc>.g>:nth-child(1){grid-column:1/-1}}
+.sh>b{text-transform:uppercase;font-weight:700;letter-spacing:.06em;font-size:10px;color:var(--ac)}
+.sh>.btn{flex:none;width:136px;height:26px;padding:0 0 0 14px;justify-content:flex-start;gap:8px;white-space:nowrap}
 label,.lb{display:block;color:var(--mut);margin-bottom:3px}
 label b{color:var(--ac)}
 input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:0 7px;height:24px;width:100%;outline:none}
 textarea{height:52px;padding:5px 7px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}
-input[type=checkbox]{width:12px;height:12px;padding:0;accent-color:var(--ac)}
+input[type=checkbox],input[type=radio]{width:12px;height:12px;padding:0;accent-color:var(--ac)}
 .hint{color:var(--mut);font-size:10px;margin-top:2px}
 .err{font-weight:500;font-size:10px;margin-top:2px}
 .err:not(:empty)::before{content:"! "}
@@ -79,7 +132,9 @@ td{padding:5px 8px;border-bottom:1px solid var(--line);max-width:220px;overflow:
 .ch .ib{width:20px;height:22px;border-color:transparent;color:var(--mut)}
 .ch .ib:hover{color:var(--fg);border-color:var(--line)}
 .cn{border-color:transparent;background:transparent;font-weight:600;padding:0 4px;height:22px;min-width:0}
-.cn:hover{border-color:var(--line)}
+.ch .cn{all:unset;box-sizing:border-box;flex:1;min-width:0;height:22px;display:flex;align-items:center;padding:0 6px;border-radius:3px;cursor:pointer;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .cn:hover{background:var(--soft)}
+.ch .cn.on{background:var(--ac);color:#000}
 nav .st{padding-left:24px}
 .ne{padding:2px 8px 2px 24px}
 .msel{width:150px}
@@ -130,18 +185,69 @@ tr[data-go]{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--inv);color:var(--invt);padding:6px 12px;border-radius:3px;z-index:60}
 @media (max-width:800px){html,body{height:auto}.app{display:block;height:auto}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav h1{display:none}nav button{white-space:nowrap}.g{grid-template-columns:1fr 1fr}}
 @media (max-width:800px){.cmp{grid-template-columns:1fr}#body{padding:10px}.head{padding:8px 10px}.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{gap:16px}.ttl{width:100%}}
+.tools{margin-top:auto;display:flex;gap:4px;padding:8px 6px 2px;border-top:1px solid var(--line);flex-wrap:wrap}
+.tools .ib{width:22px;height:22px;border-color:transparent;color:var(--mut)}.tools .ib:hover{color:var(--fg);border-color:var(--ac)}
+.ol{margin-bottom:14px;max-width:680px}.olc,.olr{display:flex;align-items:center;gap:8px;padding:3px 4px;border-radius:3px}
+.olc{border-bottom:1px solid var(--fg);margin-bottom:2px}.olc .mut,.olr .mut{margin-left:auto}
+.olr{cursor:pointer;margin-left:10px}.olr:hover,.olf:hover{background:var(--soft)}.olr em{font-style:normal;color:var(--mut);width:12px}
+.olr .ib,.olc .ib{width:20px;height:20px;border-color:transparent}.olr .mut{margin-left:auto}
+.olf{margin-left:34px;padding:2px 4px;cursor:pointer;color:var(--mut);display:grid;grid-template-columns:minmax(0,180px) max-content;column-gap:24px;align-items:center;border-radius:3px}
+.olf .tag{margin:0;justify-self:start}
+.pi{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;cursor:pointer}.pi:hover{background:var(--soft)}.pi.on{background:var(--ac);color:#000}.pi.on .mut{color:#000}
+kbd{font:inherit;font-size:10px;border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.tools{justify-content:center;gap:8px;padding:8px 0 0}
+@media (max-width:800px){
+nav{position:sticky;top:0;z-index:8;background:var(--bg);flex-wrap:nowrap;align-items:center;gap:4px;padding:6px 8px}
+nav>button{flex:none}nav .ne,nav .add{display:none}nav .ch{display:contents}nav .ch .ib{display:none}nav .ch .cn{flex:none;color:var(--fg);margin-left:6px}nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav .st{padding-left:8px}
+.tools{position:sticky;right:0;margin:0 0 0 auto;padding:0 0 0 8px;border:0;flex:none;flex-wrap:nowrap;gap:2px;justify-content:flex-start;background:var(--bg);box-shadow:-10px 0 8px var(--bg)}
+.head{gap:6px}.head .sp{display:none}.ttl{width:100%}.msel{flex:1;min-width:0;width:auto}
+.tabs{order:9;flex:1 1 100%}.tabs button{flex:1;text-align:center;padding:5px 4px}
+.g{grid-template-columns:1fr auto auto}.g>:first-child{grid-column:1/-1}
+.acts{flex-wrap:wrap}.ol,.sec{max-width:none}.olr,.olf{min-width:0}
+}
+@media (max-width:520px){.g2,.g3{grid-template-columns:1fr}.sh2{grid-template-columns:1fr auto}.sh2>:first-child{grid-column:1/-1}.dg{gap:6px}.k b{font-size:18px}.modal.wide{max-height:96%}.mb{padding:10px}}
+.fch{display:flex;gap:4px;flex-wrap:wrap}.fchip{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:3px;height:24px;padding:0 10px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fchip:hover{border-color:var(--ac);color:var(--fg)}.fchip.on{background:var(--ac);color:#000;border-color:var(--ac)}
+.ft{font-size:12px;font-weight:600;border-bottom:1px solid var(--fg);padding-bottom:4px;margin:18px 0 8px}.fsec{margin-bottom:20px}.rf{font-size:11px;font-weight:600;margin:12px 0 4px}
+.olf.fm{margin-left:24px;color:var(--fg);font-weight:500}.olf.in{margin-left:46px}.olf .mut{margin-left:auto}
+.fc.sub{border-left:3px solid var(--ac);margin-left:4px}
+.pbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 @media print{:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--fg:#111;--mut:#555;--line:#ccc;--soft:#f5f5f5;--inv:#111;--invt:#fff;color-scheme:light}
 html,body{height:auto}.app{display:block;height:auto}nav,.head,.toast{display:none!important}main{display:block;overflow:visible}#body{overflow:visible;padding:0}.rep{max-width:none}tr,.rec{break-inside:avoid}h2,h3{break-after:avoid}}
-</style></head><body>
+.sr{display:flex;align-items:center;gap:2px}.sr .st{flex:1;min-width:0}.sr .st span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav .ch .ib[data-paste]{display:inline-flex}
+nav .sr .ib{flex:none;width:20px;height:22px;border-color:transparent;padding:0;justify-content:center;opacity:.7}.sr .ib svg{width:12px;height:12px;flex:none}.sr:hover .ib,.sr .ib:focus-visible{opacity:1}
+.sr.over{box-shadow:0 -2px 0 var(--ac)}.sr.over.after{box-shadow:0 2px 0 var(--ac)}.ch.into{background:var(--soft);outline:1px dashed var(--ac)}
+.smenu{position:fixed;z-index:50;display:flex;flex-direction:column;min-width:140px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 18px #0003}
+.smenu button{all:unset;padding:6px 10px;border-radius:3px;cursor:pointer}.smenu button:hover,.smenu button:focus-visible{background:var(--soft)}.smenu .del{color:#d92d20}
+#head .ib[data-sm]{border-color:transparent}
+.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:30px;height:22px}.tabs button .i{width:13px;height:13px}
+.ufr:empty{display:none}.fsec.uf:has(>.ufr:empty){grid-template-columns:minmax(0,1fr)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}.btn[disabled]:hover{border-color:var(--line)}
+.spl{display:grid;grid-template-columns:minmax(0,var(--lw)) 6px minmax(0,1fr);height:100%}
+#body:has(>.spl){padding:0;overflow:hidden}
+.spl>div{overflow:auto;min-height:0;min-width:0;padding:12px}.spl-h{cursor:col-resize;touch-action:none;border-left:1px solid var(--line);padding:0!important}.spl-h:hover,.spl-h.on{background:var(--ac)}
+.spl-l .olf{grid-template-columns:minmax(0,140px) max-content;column-gap:12px}.spl-l .olr.on{background:var(--soft);box-shadow:inset 2px 0 0 var(--ac)}
+.spl-x{display:flex;justify-content:flex-end}
+.spl-r .dt .fc,.spl-r .dt .fsplit{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.spl{display:block;height:auto}#body:has(>.spl){overflow:auto}.spl-l,.spl-h{display:none}}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--fg) 22%,transparent) transparent}
+.olc .ib:disabled{opacity:.25;cursor:default}
+.cp,input.cp{color:var(--ac)!important}
+.sh{gap:6px}.sh>:first-child{margin-right:auto}
+.sh>.btn{width:auto;padding:0 12px}
+.flash{animation:flash 2s ease-out}@keyframes flash{0%,40%{background:var(--ac);color:#000}}
+</style>
+</head><body>
 <div class="app"><nav id="nav"></nav><main><div class="head" id="head"></div><div id="body"></div></main></div>
 <script>
-const P={plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',right:'<path d="m9 6 6 6-6 6"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'};
+const P={plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',right:'<path d="m9 6 6 6-6 6"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',pdf:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14h6M9 17h6"/>',dl:'<path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/>',ul:'<path d="M12 16V5m-5 4 5-5 5 5M5 20h14"/>',rst:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',form:'<path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h4"/>',cmd:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let n=0;const uid=()=>'i'+Date.now().toString(36)+(++n);
-const T=[['text','Text input'],['textarea','Multiline text'],['number','Number'],['select','Dropdown'],['search','Searchable dropdown'],['popup','Dropdown + popup create']];
-const F=(label,type,o={})=>({id:uid(),label,type,req:0,def:'',opts:'',notes:'',val:'',pop:{code:'',name:'',desc:''},items:[],...o});
-const step=(title,sample,fields,cid)=>({id:uid(),cid,title,sample,fields,rows:[],shots:[]});
+const T=[['text','Text input'],['textarea','Multiline text'],['number','Number'],['select','Dropdown'],['search','Searchable dropdown'],['popup','Dropdown + popup create'],['button','Button']];
+const F=(label,type,o={})=>({id:uid(),label,type,req:0,def:'',opts:'',notes:'',val:'',pop:{code:'',name:'',desc:''},items:[],bpop:0,ptitle:'',psub:'',pbtn:'',pfields:[],prows:[],...o});
+const link=x=>{if(!x.forms)x.forms=[{id:uid(),name:'Form 1',sample:x.sample||'',fields:x.fields||[],rows:x.rows||[]}];delete x.sample;delete x.rows;delete x.fields;Object.defineProperty(x,'fields',{get(){return this.forms.flatMap(m=>m.fields)},configurable:true});x.buttons=x.buttons||[];return x};
+const step=(title,sample,fields,cid)=>link({id:uid(),cid,title,sample,fields,rows:[],shots:[]});
 function seed(){
 const pop=(c,nm,d)=>({code:c,name:nm,desc:d}),pv=(c,nm)=>c+' – '+nm;
 const st=[
@@ -177,7 +283,7 @@ F('Subject','search',{req:1,opts:'TEST-ECE101 – TEST-Introduction to Electroni
 F('Subject Type','select',{req:1,opts:'Core\nMajor\nElective\nGeneral Education (GE)\nProfessional Elective',val:'Core'}),
 F('Year Level','select',{req:1,opts:'1st Year\n2nd Year\n3rd Year\n4th Year',val:'1st Year'}),
 F('Semester','select',{req:1,opts:'1st Semester\n2nd Semester\nSummer',val:'1st Semester'})])];
-st.forEach(x=>x.cid='c1');return{containers:[{id:'c1',name:'Registrar setup – subjects'},{id:'c2',name:'Grading system'}],steps:st,cur:st[0].id,tab:'data'}}
+st.forEach(x=>x.cid='c1');return{containers:[{id:'c1',name:'Registrar setup – subjects'}],steps:st,cur:st[0].id,tab:'data'}}
 const K='acad-test-builder-2';let S;
 try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!S||!S.steps||!S.steps.length)S=seed();
@@ -186,30 +292,36 @@ const cs=()=>S.steps.find(s=>s.id===S.cur)||S.steps[0];
 let fv={};const initFv=()=>{fv={};cs().fields.forEach(f=>fv[f.id]=f.def||'')};
 const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1600)}
-function nav(){$('#nav').innerHTML='<h1>Test data builder</h1>'+`<button data-dash class="${S.view==='dash'?'on':''}">${ic('grid')}Dashboard</button>`+S.containers.map(c=>{const ss=S.steps.filter(x=>x.cid===c.id);return `<div class="ch"><button class="ib" data-tog="${c.id}" title="${c.col?'Expand':'Collapse'}">${ic(c.col?'right':'down')}</button><input class="cn" data-cn="${c.id}" value="${esc(c.name)}" placeholder="Container name" title="Rename container"><button class="ib" data-addin="${c.id}" title="Add step">${ic('plus')}</button><button class="ib" data-delc="${c.id}" title="Delete container">${ic('trash')}</button></div>`+(c.col?'':ss.map((x,i)=>`<button class="st${x.id===cs().id&&!S.view?' on':''}" data-s="${x.id}"><em>${i+1}</em>${esc(x.title)||'Untitled'}</button>`).join('')||'<div class="mut ne">No steps yet</div>')}).join('')+`<button class="add" data-addc>${ic('plus')}Add container</button><button data-rep style="margin-top:auto">Report (PDF)</button><button data-rall>Reset to sample data</button>`}
-function head(){const s=cs();$('#head').innerHTML=`<input class="ttl" data-st="title" value="${esc(s.title)}" placeholder="Step name"><span class="sp"></span><select class="msel" data-mvc title="Container of this step">${S.containers.map(c=>`<option value="${c.id}"${c.id===s.cid?' selected':''}>${esc(c.name)}</option>`).join('')}</select><div class="tabs"><button data-tab="data" class="${S.tab==='data'?'on':''}">Test data</button><button data-tab="ui" class="${S.tab==='ui'?'on':''}">User interface</button><button data-tab="shots" class="${S.tab==='shots'?'on':''}">Screenshots (${s.shots.length})</button></div><button class="ib" data-mv="-1" title="Move up">${ic('up')}</button><button class="ib" data-mv="1" title="Move down">${ic('down')}</button><button class="ib" data-delstep title="Delete step">${ic('trash')}</button>`}
-function fcard(f){const o=['select','search'].includes(f.type);
-return `<div class="fc" data-fid="${f.id}"><div class="g"><div><label>Label</label><input data-p="label" value="${esc(f.label)}"></div><div><label>Type</label><select data-p="type">${T.map(t=>`<option value="${t[0]}"${t[0]===f.type?' selected':''}>${t[1]}</option>`).join('')}</select></div><label class="ck"><input type="checkbox" data-p="req"${f.req?' checked':''}>Required</label><div class="mv"><button class="ib" data-fm="-1" title="Up">${ic('up')}</button><button class="ib" data-fm="1" title="Down">${ic('down')}</button><button class="ib" data-fd title="Delete">${ic('trash')}</button></div></div>
-<div class="g2"><div><label>Default</label><input data-p="def" value="${esc(f.def)}"></div><div><label>Test value</label><input data-p="val" value="${esc(f.val)}"></div></div>
+function nav(){$('#nav').innerHTML='<h1 style="display:flex;align-items:center;gap:7px"><svg width="18" height="18" viewBox="0 0 512 512" style="flex:none"><rect width="512" height="512" rx="112" fill="#111"/><g transform="translate(96 96) scale(13.333)" fill="none" stroke="#FF6A00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"> <ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 15 21.84" /> <path d="M21 5V8" /> <path d="M21 12L18 17H22L19 22" /> <path d="M3 12A9 3 0 0 0 14.59 14.87" /> </g></svg>Seedbed</h1>'+`<button data-dash class="${S.view==='dash'?'on':''}">${ic('grid')}Dashboard</button>`+`<button data-ol class="${S.view==='outline'?'on':''}">${ic('list')}Outline</button>`+S.containers.map((c,ci)=>{const ss=S.steps.filter(x=>x.cid===c.id);return `<div class="ch" draggable="true" data-cdrag="${c.id}"><button class="ib" data-tog="${c.id}" title="${c.col?'Expand':'Collapse'}">${ic(c.col?'right':'down')}</button><button class="cn${S.view==='mod'&&S.mod===c.id?' on':''}" data-mod="${c.id}" title="Open module dashboard">${esc(c.name)||'Untitled module'}</button><button class="ib mv" data-mup="${c.id}" title="Move up"${ci===0?' disabled':''}>${ic('up')}</button><button class="ib mv" data-mdn="${c.id}" title="Move down"${ci===S.containers.length-1?' disabled':''}>${ic('down')}</button>${clip?`<button class="ib" data-paste="${c.id}" title="Paste step here">${ic('paste')}</button>`:''}<button class="ib" data-addin="${c.id}" title="Add step">${ic('plus')}</button><button class="ib" data-delc="${c.id}" title="Delete container">${ic('trash')}</button></div>`+(c.col?'':ss.map((x,i)=>`<div class="sr" draggable="true" data-sdrag="${x.id}"><button class="st${x.id===cs().id&&!S.view?' on':''}" data-s="${x.id}"><em>${i+1}</em><span>${nm(x.title)||'Untitled'}</span></button><button class="ib" data-sm="${x.id}" title="Copy or move step">${ic('more')}</button></div>`).join('')||'<div class="mut ne">No steps yet</div>')}).join('')+`<button class="add" data-addc>${ic('plus')}Add container</button><div class="tools"><button class="ib" data-cmd title="Commands (Ctrl+K or /)">${ic('cmd')}</button><button class="ib" data-imp title="Import (Alt+I)">${ic('ul')}</button><button class="ib" data-exp title="Export (Alt+E)">${ic('dl')}</button><button class="ib" data-rep title="Report PDF (Alt+P)">${ic('pdf')}</button><button class="ib" data-rall title="Reset to sample data">${ic('rst')}</button><button class="ib" data-erase title="Erase all data">${ic('erase')}</button></div>`}
+function head(){const s=cs();$('#head').innerHTML=`<input class="ttl" data-st="title" value="${esc(s.title)}" placeholder="Step name"><button class="ib" data-sm="${s.id}" title="Copy or move step">${ic('more')}</button><span class="sp"></span><select class="msel" data-mvc title="Container of this step">${S.containers.map(c=>`<option value="${c.id}"${c.id===s.cid?' selected':''}>${esc(c.name)}</option>`).join('')}</select><div class="tabs"><button data-tab="data" class="${S.tab==='data'?'on':''}" title="Test data" aria-label="Test data">${ic('tdata')}</button><button data-tab="ui" class="${S.tab==='ui'?'on':''}" title="User interface" aria-label="User interface">${ic('tui')}</button><button data-tab="shots" class="${S.tab==='shots'?'on':''}" title="Screenshots (${s.shots.length})" aria-label="Screenshots (${s.shots.length})">${ic('tshot')}${s.shots.length||''}</button></div><button class="ib" data-mv="-1" title="Move up">${ic('up')}</button><button class="ib" data-mv="1" title="Move down">${ic('down')}</button><button class="ib" data-delstep title="Delete step">${ic('trash')}</button>`}
+function fcard(f,sub){const o=['select','search'].includes(f.type);
+return `<div class="fc${sub===1?' sub':''}" data-fid="${f.id}"><div class="g"><div><label>Label</label><input data-p="label" value="${esc(f.label)}"></div><div><label>Type</label><select data-p="type">${T.filter(t=>sub===2?t[0]==='button':(!sub||(t[0]!=='button'&&t[0]!=='popup'))).map(t=>`<option value="${t[0]}"${t[0]===f.type?' selected':''}>${t[1]}</option>`).join('')}</select></div>${f.type==='button'?'<span></span>':`<label class="ck"><input type="checkbox" data-p="req"${f.req?' checked':''}>Required</label>`}<div class="mv"><button class="ib" data-fm="-1" title="Up">${ic('up')}</button><button class="ib" data-fm="1" title="Down">${ic('down')}</button><button class="ib" data-fcopy title="Copy">${ic('copy')}</button>${fclip?`<button class="ib" data-fpaste title="Paste below">${ic('paste')}</button>`:''}<button class="ib" data-fd title="Delete">${ic('trash')}</button></div></div>
+${f.type==='button'?'':`<div class="g2 dv"><div><label>Default</label><input data-p="def" value="${esc(f.def)}"></div><div><label>Test value</label><input data-p="val" value="${esc(f.val)}"></div></div>`}
 ${o?`<div><label>Options, one per line</label><textarea data-p="opts">${esc(f.opts)}</textarea></div>`:''}
-${f.type==='popup'?`<div class="g2"><div><label>Popup title</label><input data-p="pop.title" value="${esc(f.pop.title||'')}" placeholder="Manage ${esc(plural(f.label))}"></div><div><label>Popup subtitle</label><input data-p="pop.sub" value="${esc(f.pop.sub||'')}"></div></div><div class="g3"><div><label>Add form code (test value)</label><input data-p="pop.code" value="${esc(f.pop.code)}"></div><div><label>Add form name (test value)</label><input data-p="pop.name" value="${esc(f.pop.name)}"></div></div><div><label>Add form description (test value)</label><textarea data-p="pop.desc">${esc(f.pop.desc)}</textarea></div><div class="hint">Entries are managed in the popup on the User interface tab (${f.items.length} now).</div>`:''}
-<div><label>Notes, one per line</label><textarea data-p="notes">${esc(f.notes)}</textarea></div></div>`}
-function dataTab(s){return `<div class="sec"><label>Sample record</label><textarea data-st="sample" style="height:84px">${esc(s.sample)}</textarea><div class="hint">First line is the record title. Shown on the User interface tab.</div></div><div class="sec"><div class="sh"><b>Fields</b><button class="btn" data-addf>${ic('plus')}Add field</button></div>${s.fields.map(fcard).join('')||'<div class="mut">No fields yet. Add the first field of this step.</div>'}</div>`}
+${f.type==='popup'?`<div class="g2"><div><label>Popup title</label><input data-p="pop.title" value="${esc(f.pop.title||'')}" placeholder="Manage ${esc(plural(f.label))}"></div><div><label>Popup subtitle</label><input data-p="pop.sub" value="${esc(f.pop.sub||'')}"></div></div><div class="g3"><div><label>Add form code (test value)</label><input data-p="pop.code" value="${esc(f.pop.code)}"></div><div><label>Add form name (test value)</label><input data-p="pop.name" value="${esc(f.pop.name)}"></div></div><div><label>Add form description (test value)</label><textarea data-p="pop.desc">${esc(f.pop.desc)}</textarea></div>`:''}
+${f.type==='popup'?`<div class="row" style="gap:14px;flex-wrap:wrap"><label class="ck"><input type="checkbox" data-popt${f.nopop?'':' checked'}>Popup create</label><button class="btn" data-pop="${f.id}"${f.nopop?' disabled':''}>${ic('edit')}Manage entries (${f.items.length})</button></div>`:''}
+${btnBlock(f)}<div><label>Notes, one per line</label><textarea data-p="notes">${esc(f.notes)}</textarea></div></div>`}
+function dataTab(s){const m=curForm();return `<div class="dt"><div class="sec${S.hide&&S.hide.pb?' hid':''}"><div class="sh"><button class="hd" data-hide="pb" title="Hide or show">${ic(S.hide&&S.hide.pb?'right':'down')}<b>Page buttons</b><span class="cnt">${s.buttons.length}</span></button>${fclip&&JSON.parse(fclip).type==='button'?`<button class="btn" data-fpaste>${ic('paste')}Paste</button>`:''}<button class="btn" data-addpb>${ic('plus')}Add page button</button></div><div class="hint">Buttons outside the forms. Shown at the top of the page.</div>${s.buttons.map(x=>fcard(x,2)).join('')||'<div class="empty">None yet.</div>'}</div><div class="sec${S.hide&&S.hide.fm?' hid':''}"><div class="sh"><button class="hd" data-hide="fm" title="Hide or show">${ic(S.hide&&S.hide.fm?'right':'down')}<b>Forms</b><span class="cnt">${s.forms.length}</span></button><button class="btn" data-addform>${ic('plus')}Add form</button></div><div class="hint">Each form is one screen of this step. Add more if the step has several.</div><div class="fch">${s.forms.map(x=>`<button class="fchip${x.id===m.id?' on':''}" data-fsel="${x.id}">${esc(x.name)||'Untitled form'}</button>`).join('')}</div><div class="fsplit"><div><div class="row" style="align-items:end"><div style="flex:1"><label>Form name</label><input data-fp="name" value="${esc(m.name)}"></div>${s.forms.length>1?`<button class="ib" data-delform title="Delete form">${ic('trash')}</button>`:''}</div><div class="hint">Name shown on the form tab.</div></div><div><label>Sample record</label><textarea data-fp="sample" rows="1" class="smp">${esc(m.sample)}</textarea><div class="hint">First line is the record title. Shown above this form on the User interface tab.</div></div></div></div><div class="sec${S.hide&&S.hide.fl?' hid':''}"><div class="sh"><button class="hd" data-hide="fl" title="Hide or show">${ic(S.hide&&S.hide.fl?'right':'down')}<b>Fields</b><span class="cnt">${m.fields.length}</span><span class="curf">${nm(m.name)||'Untitled form'}</span></button>${fclip?`<button class="btn" data-fpaste>${ic('paste')}Paste</button>`:''}<button class="btn" data-addf>${ic('plus')}Add field</button></div><div class="hint">Fields of the selected form, in order. Each has a test value and notes.</div>${m.fields.map(x=>fcard(x)).join('')||'<div class="empty">No fields yet. Add the first field of this form.</div>'}</div></div>`}
 function ctl(f){const v=esc(fv[f.id]??''),id=f.id;
+if(f.type==='button')return `<button type="button" class="btn${f.prim?' p':''}" data-bpop="${id}">${esc(f.label)}</button>`;
 if(f.type==='textarea')return `<textarea data-v="${id}">${v}</textarea>`;
 if(f.type==='select')return `<select data-v="${id}">${f.def?'':'<option value="">Select</option>'}${lines(f.opts).map(o=>`<option${o===fv[id]?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
 const cb=`<div class="cb"><input data-cb="${id}" autocomplete="off" placeholder="Search..." value="${v}"><div class="dd" hidden></div></div>`;
 if(f.type==='search')return cb;
-if(f.type==='popup')return `<div class="row">${cb}<button type="button" class="ib" data-pop="${id}" title="Create new">${ic('plus')}</button></div>`;
+if(f.type==='popup')return f.nopop?`<div class="row">${cb}</div>`:`<div class="row">${cb}<button type="button" class="ib" data-pop="${id}" title="Create new">${ic('plus')}</button></div>`;
 return `<input data-v="${id}" type="${f.type==='number'?'number':'text'}" value="${v}">`}
 function uiForm(s){const r=lines(s.sample);
-return `<div class="rec"><div class="hint" style="margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line)">This is a sample record</div><b>${esc(r[0]||s.title)}</b>${r.slice(1).map(x=>`<div>${esc(x)}</div>`).join('')}</div>
-<form id="uf" class="card" novalidate>${s.fields.map(f=>`<div class="fld"><label>${esc(f.label)}${f.req?' <b>*</b>':''}</label>${ctl(f)}${lines(f.notes).map(x=>`<div class="hint">${esc(x)}</div>`).join('')}<div class="err" data-e="${f.id}"></div></div>`).join('')}<div class="acts"><button class="btn p" type="submit">Save</button><button class="btn" type="button" data-fill>Fill test values</button><button class="btn" type="button" data-clr>Reset</button></div></form>`}
-function uiTab(s){return uiForm(s)+`
-<h3>Saved records</h3>${s.rows.length?`<div class="tw"><table><thead><tr>${s.fields.map(f=>`<th>${esc(f.label)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr>${s.fields.map(f=>`<td title="${esc(r[f.id])}">${esc(r[f.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="mut">Nothing saved yet. Fill the form and press Save.</div>'}`}
+return `<div class="rec"><div class="hint" style="margin:0 0 5px;padding-bottom:5px;border-bottom:1px solid var(--line)">This is a sample record</div><b>${esc(r[0]||s.name)}</b>${r.slice(1).map(x=>`<div>${esc(x)}</div>`).join('')}</div>
+<form class="card" data-form="${s.id}" novalidate>${s.fields.map(f=>`<div class="fld">${f.type==='button'?'':`<label>${esc(f.label)}${f.req?' <b>*</b>':''}</label>`}${ctl(f)}${lines(f.notes).map(x=>`<div class="hint">${esc(x)}</div>`).join('')}<div class="err" data-e="${f.id}"></div></div>`).join('')}<div class="acts"><button class="btn p" type="submit">Save</button><button class="btn" type="button" data-fill>Fill test values</button><button class="btn" type="button" data-clr>Reset</button></div></form>`}
+function fhead(s,m){return s.forms.length>1?`<h3 class="ft">${esc(m.name)}</h3>`:''}
+const pageBar=s=>s.buttons.length?`<div class="pbar">${s.buttons.map(f=>ctl(f)).join('')}</div>`:'';
+const prTable=f=>`<h3>${esc(f.label)} records</h3><div class="tw"><table><thead><tr>${f.pfields.map(x=>`<th>${esc(x.label)}</th>`).join('')}</tr></thead><tbody>${f.prows.map(r=>`<tr>${f.pfields.map(x=>`<td title="${esc(r[x.id])}">${esc(r[x.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function uiTab(s){return '<div class="ut">'+pageBar(s)+uiForms(s)+s.buttons.filter(f=>f.bpop&&(f.prows||[]).length).map(prTable).join('')+'</div>'}
+function uiForms(s){return s.forms.map(m=>`<div class="fsec uf"><div class="ufl">${fhead(s,m)}${uiForm(m)}</div><div class="ufr">${m.fields.filter(f=>f.bpop&&(f.prows||[]).length).map(f=>`<h3>${esc(f.label)} records</h3><div class="tw"><table><thead><tr>${f.pfields.map(x=>`<th>${esc(x.label)}</th>`).join('')}</tr></thead><tbody>${f.prows.map(r=>`<tr>${f.pfields.map(x=>`<td title="${esc(r[x.id])}">${esc(r[x.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</div></div>`).join('')}
 function shotCard(o){return `<div class="shot"><button class="zoom" data-zoom="${o.id}">${IMG[o.id]?`<img src="${IMG[o.id]}" alt="${esc(o.name)}">`:'<div class="mut">Loading image...</div>'}</button><div class="sh2"><input data-sh="${o.id}" data-sp="name" value="${esc(o.name)}" placeholder="Screenshot name"><select data-sh="${o.id}" data-sp="status">${[['','Not checked'],['Correct','Correct'],['Needs fix','Needs fix']].map(t=>`<option value="${t[0]}"${t[0]===o.status?' selected':''}>${t[1]}</option>`).join('')}</select><button class="ib" data-shd="${o.id}" title="Delete screenshot">${ic('trash')}</button></div><input data-sh="${o.id}" data-sp="note" value="${esc(o.note)}" placeholder="Note: what is right or wrong"></div>`}
-function shotsTab(s){return `<div class="cmp"><div><div class="lb">Expected: this builder's user interface</div>${uiForm(s)}</div><div><div class="lb">Actual: screenshots of your system</div><div class="drop">Press Ctrl+V to paste a screenshot, or drop an image here.<br><label class="btn" style="margin-top:8px">${ic('plus')}Choose image<input type="file" accept="image/*" multiple data-file hidden></label></div>${s.shots.map(shotCard).join('')}</div></div>`}
-function rstep(x,i){const r=lines(x.sample);return `<section class="rs"><h3>${i+1}. ${esc(x.title)}</h3>${r.length?`<div class="rec"><b>${esc(r[0])}</b>${r.slice(1).map(l=>`<div>${esc(l)}</div>`).join('')}</div>`:''}${x.fields.length?`<table><thead><tr><th>Field</th><th>Type</th><th>Req.</th><th>Default</th><th>Test value</th><th>Notes</th></tr></thead><tbody>${x.fields.map(f=>`<tr><td>${esc(f.label)}</td><td>${esc((T.find(t=>t[0]===f.type)||[])[1])}</td><td>${f.req?'Yes':'No'}</td><td>${esc(f.def)}</td><td>${esc(f.val)}</td><td>${esc(lines(f.notes).join(' '))}</td></tr>`).join('')}</tbody></table>`:''}${x.shots.map(o=>`<figure><figcaption><b>${esc(o.name)}</b><span class="tag">${esc(o.status||'Not checked')}</span>${o.note?` ${esc(o.note)}`:''}</figcaption>${IMG[o.id]?`<img src="${IMG[o.id]}" alt="${esc(o.name)}">`:'<div class="mut">Image not available</div>'}</figure>`).join('')}</section>`}
+function shotsTab(s){return `<div class="cmp"><div><div class="lb">Expected: this builder's user interface</div>${pageBar(s)}${s.forms.map(m=>fhead(s,m)+uiForm(m)).join('')}</div><div><div class="lb">Actual: screenshots of your system</div><div class="drop">Press Ctrl+V to paste a screenshot, or drop an image here.<br><label class="btn" style="margin-top:8px">${ic('plus')}Choose image<input type="file" accept="image/*" multiple data-file hidden></label></div>${s.shots.map(shotCard).join('')}</div></div>`}
+const rform=(x,multi)=>{const r=lines(x.sample);return `${multi?`<h4 class="rf">${esc(x.name)}</h4>`:''}${r.length?`<div class="rec"><b>${esc(r[0])}</b>${r.slice(1).map(l=>`<div>${esc(l)}</div>`).join('')}</div>`:''}${x.fields.length?`<table><thead><tr><th>Field</th><th>Type</th><th>Req.</th><th>Default</th><th>Test value</th><th>Notes</th></tr></thead><tbody>${x.fields.flatMap(f=>[f.bpop?{...f,notes:'Opens a popup.\n'+(f.notes||'')}:f,...(f.pfields||[]).map(q=>({...q,label:'\u21b3 '+q.label}))]).map(f=>`<tr><td>${esc(f.label)}</td><td>${esc((T.find(t=>t[0]===f.type)||[])[1])}</td><td>${f.req?'Yes':'No'}</td><td>${esc(f.def)}</td><td>${esc(f.val)}</td><td>${esc(lines(f.notes).join(' '))}</td></tr>`).join('')}</tbody></table>`:''}`};
+function rstep(x,i){return `<section class="rs"><h3>${i+1}. ${esc(x.title)}</h3>${x.buttons.length?rform({name:'Page buttons',sample:'',fields:x.buttons},1):''}${x.forms.map(m=>rform(m,x.forms.length>1)).join('')}${x.shots.map(o=>`<figure><figcaption><b>${esc(o.name)}</b><span class="tag">${esc(o.status||'Not checked')}</span>${o.note?` ${esc(o.note)}`:''}</figcaption>${IMG[o.id]?`<img src="${IMG[o.id]}" alt="${esc(o.name)}">`:'<div class="mut">Image not available</div>'}</figure>`).join('')}</section>`}
 function report(){const d=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),ns=S.steps.reduce((a,x)=>a+x.shots.length,0);
 return `<div class="rep"><h1 class="rt">Test data report</h1><div class="mut">${d}. ${S.steps.length} steps, ${ns} screenshots.</div>`+S.containers.map(c=>`<h2 class="rc">${esc(c.name)}</h2>`+(S.steps.filter(x=>x.cid===c.id).map(rstep).join('')||'<div class="mut">No steps.</div>')).join('')+'</div>'}
 const stat=x=>{const c={ok:0,fix:0,nc:0};x.shots.forEach(o=>o.status==='Correct'?c.ok++:o.status==='Needs fix'?c.fix++:c.nc++);return c};
@@ -223,15 +335,29 @@ function dash(){const T0=sum(S.steps),nf=S.steps.reduce((a,x)=>a+x.fields.length
 const k=(l,v,c='')=>`<div class="k ${c}"><span>${l}</span><b>${v}</b></div>`;
 const byc=S.containers.map(c=>{const ss=S.steps.filter(x=>x.cid===c.id),t=sum(ss),n=t.ok+t.fix+t.nc;return `<div class="bc"><div class="sh"><span>${esc(c.name)}</span><b>${n?Math.round(t.ok/n*100):0}%</b></div>${bar(t)}<div class="mut">${ss.length} steps, ${n} screenshots</div></div>`}).join('')||'<div class="mut">No containers.</div>';
 const att=S.steps.map(x=>({x,q:stat(x)})).filter(o=>o.q.fix||o.q.nc||!o.x.shots.length).sort((a,b)=>b.q.fix-a.q.fix).slice(0,6);
-const attH=att.length?att.map(o=>`<div class="at" data-go="${o.x.id}"><span>${esc(o.x.title)}</span>${o.q.fix?`<span class="hot">${o.q.fix} needs fix</span>`:!o.x.shots.length?'<span class="tag">No screenshot</span>':`<span class="tag">${o.q.nc} not checked</span>`}</div>`).join(''):'<div class="mut">Everything is checked.</div>';
-return `<div class="dg">${k('Containers',S.containers.length)}${k('Steps',S.steps.length)}${k('Fields',nf)}${k('Screenshots',ns)}</div>
+const attH=att.length?att.map(o=>`<div class="at" data-go="${o.x.id}"><span>${nm(o.x.title)}</span>${o.q.fix?`<span class="hot">${o.q.fix} needs fix</span>`:!o.x.shots.length?'<span class="tag">No screenshot</span>':`<span class="tag">${o.q.nc} not checked</span>`}</div>`).join(''):'<div class="mut">Everything is checked.</div>';
+return `<div class="dg">${k('Containers',S.containers.length)}${k('Steps',S.steps.length)}${k('Forms',S.steps.reduce((a,x)=>a+x.forms.length,0))}${k('Fields',nf)}${k('Screenshots',ns)}</div>
 <div class="dg">${k('Correct',T0.ok,'ok')}${k('Needs fix',T0.fix,'fix')}${k('Not checked',T0.nc,'nc')}${k('Steps without screenshot',S.steps.filter(x=>!x.shots.length).length,'nc')}</div>
 <div class="dc"><div class="sh"><b>Overall progress</b><span class="mut">${ns} screenshots checked against the system</span></div><div class="pg3"><div class="pg">${donut(T0)}<div class="lg">${leg('Correct',T0.ok,'a')}${leg('Needs fix',T0.fix,'b')}${leg('Not checked',T0.nc,'c')}</div></div><div><div class="lb">Progress by container</div>${byc}</div><div><div class="lb">Needs attention</div>${attH}</div></div></div>`+'<div class="cg">'+S.containers.map(c=>{const ss=S.steps.filter(x=>x.cid===c.id);
-return `<div class="dc"><button class="dh" data-dtog="${c.id}" aria-expanded="${c.open?'true':'false'}">${ic(c.open?'down':'right')}<b>${esc(c.name)}</b><span class="mut">${ss.length} steps, ${ss.reduce((a,x)=>a+x.fields.length,0)} fields</span></button>${bar(sum(ss))}${!c.open?'':ss.length?`<div class="tw"><table><thead><tr><th>Step</th><th class="n">Fields</th><th class="n">Screenshots</th><th class="n">Correct</th><th class="n">Needs fix</th><th class="n">Not checked</th><th>Chart</th></tr></thead><tbody>${ss.map(x=>{const q=stat(x);return `<tr data-go="${x.id}"><td>${esc(x.title)}</td><td class="n">${x.fields.length}</td><td class="n">${x.shots.length}</td><td class="n">${q.ok}</td><td class="n">${q.fix?`<span class="hot">${q.fix}</span>`:0}</td><td class="n">${q.nc}</td><td><div class="mini">${bar(q)}</div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="mut">No steps yet.</div>'}</div>`}).join('')+'</div>'}
+return `<div class="dc"><button class="dh" data-dtog="${c.id}" aria-expanded="${c.open?'true':'false'}">${ic(c.open?'down':'right')}<b>${esc(c.name)}</b><span class="mut">${ss.length} steps, ${ss.reduce((a,x)=>a+x.fields.length,0)} fields</span></button>${bar(sum(ss))}${!c.open?'':ss.length?`<div class="tw"><table><thead><tr><th>Step</th><th class="n">Fields</th><th class="n">Screenshots</th><th class="n">Correct</th><th class="n">Needs fix</th><th class="n">Not checked</th><th>Chart</th></tr></thead><tbody>${ss.map(x=>{const q=stat(x);return `<tr data-go="${x.id}"><td>${nm(x.title)}</td><td class="n">${x.fields.length}</td><td class="n">${x.shots.length}</td><td class="n">${q.ok}</td><td class="n">${q.fix?`<span class="hot">${q.fix}</span>`:0}</td><td class="n">${q.nc}</td><td><div class="mini">${bar(q)}</div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="mut">No steps yet.</div>'}</div>`}).join('')+'</div>'}
+function modDash(c){const ss=S.steps.filter(x=>x.cid===c.id),t=sum(ss),n=t.ok+t.fix+t.nc,pc=n?Math.round(t.ok/n*100):0,nf=ss.reduce((a,x)=>a+x.fields.length,0),nm=ss.reduce((a,x)=>a+x.forms.length,0);
+const k=(l,v,cl='')=>`<div class="k ${cl}"><span>${l}</span><b>${v}</b></div>`;
+const rows=ss.map((x,i)=>{const q=stat(x);return `<tr data-go="${x.id}"><td class="n">${i+1}</td><td>${nm(x.title)||'Untitled'}</td><td class="n">${x.forms.length}</td><td class="n">${x.fields.length}</td><td class="n">${x.shots.length}</td><td class="n">${q.ok}</td><td class="n">${q.fix?`<span class="hot">${q.fix}</span>`:0}</td><td class="n">${q.nc}</td><td><div class="mini">${bar(q)}</div></td></tr>`}).join('');
+return `<div class="dg">${k('Steps',ss.length)}${k('Forms',nm)}${k('Fields',nf)}${k('Screenshots',n)}</div><div class="dg">${k('Correct',t.ok,'ok')}${k('Needs fix',t.fix,'fix')}${k('Not checked',t.nc,'nc')}${k('Steps without screenshot',ss.filter(x=>!x.shots.length).length,'nc')}</div><div class="dc"><div class="sh"><b>Progress</b><span class="mut">${pc}% correct, ${n} screenshots checked</span></div><div class="pg">${donut(t)}<div class="lg">${leg('Correct',t.ok,'a')}${leg('Needs fix',t.fix,'b')}${leg('Not checked',t.nc,'c')}</div></div></div><div class="dc"><div class="sh"><b>Steps in this module</b><button class="btn" data-modadd="${c.id}">${ic('plus')}Add step</button></div>${ss.length?`<div class="tw"><table><thead><tr><th class="n">#</th><th>Step</th><th class="n">Forms</th><th class="n">Fields</th><th class="n">Screenshots</th><th class="n">Correct</th><th class="n">Needs fix</th><th class="n">Not checked</th><th>Chart</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="mut">No steps yet. Add the first step of this module.</div>'}</div>`}
+const nm=t=>esc(t).replace(/\(copy\)/g,'<span class="cp">(copy)</span>');
+const markCp=()=>document.querySelectorAll('.ttl,[data-p="label"],[data-fp="name"]').forEach(i=>i.classList.toggle('cp',i.value.includes('(copy)')));
+new MutationObserver(markCp).observe(document.querySelector('main'),{childList:true,subtree:true});
+document.addEventListener('input',e=>{if(!e.target.matches('.ttl,[data-p="label"],[data-fp="name"]'))return;markCp();const L=$('.spl-l');if(L){const y=L.scrollTop;L.innerHTML=outline();L.scrollTop=y}});
 function main(){const s=cs();S.cur=s.id;
+if(S.view==='mod'){const c=S.containers.find(x=>x.id===S.mod);if(!c){S.view='dash';return main()}$('#head').innerHTML=`<input class="ttl" data-mcn="${c.id}" value="${esc(c.name)}" placeholder="Module name">`;nav();$('#body').innerHTML=modDash(c);save();return}
 if(S.view==='dash'){$('#head').innerHTML='<b>Dashboard</b><span class="mut">Containers, steps, fields and screenshot checks</span>';nav();$('#body').innerHTML=dash();save();return}
+if(S.view==='outline'){$('#head').innerHTML=`<b>Outline</b><span class="mut">Press <kbd>/</kbd> or <kbd>Ctrl+K</kbd> for commands</span><span class="sp"></span><button class="btn" data-newstep>${ic('plus')}New step <kbd>Alt+N</kbd></button>`;nav();$('#body').innerHTML=outline();save();return}
 if(S.view==='rep'){$('#head').innerHTML='<b>Test data report</b><span class="sp"></span><span class="mut">Save as PDF from the artifact\'s Export menu.</span><button class="btn" data-back>Back to steps</button>';nav();$('#body').innerHTML=report();save();return}
-head();nav();$('#body').innerHTML=S.tab==='data'?dataTab(s):S.tab==='shots'?shotsTab(s):uiTab(s);save()}
+head();nav();const h=S.tab==='data'?dataTab(s):S.tab==='shots'?shotsTab(s):uiTab(s),el=$('#body');
+if(!S.split){el.innerHTML=h;save();return}
+const L=$('.spl-l'),R=$('.spl-r'),lt=L?L.scrollTop:el.scrollTop,rt=R&&R.dataset.id===s.id?R.scrollTop:0;
+el.innerHTML=`<div class="spl" style="--lw:${S.lw||390}px"><div class="spl-l">${outline()}</div><div class="spl-h" title="Drag to resize, double-click to reset"></div><div class="spl-r" data-id="${s.id}"><div class="spl-x"><button class="ib" data-unsplit title="Close split view">${ic('x')}</button></div>${h}</div></div>`;
+$('.spl-l').scrollTop=lt;$('.spl-r').scrollTop=rt;document.querySelector(`.spl-l .olr[data-ostep="${s.id}"]`)?.classList.add('on');save()}
 const IMG={};let idbDb;
 const idb=new Promise(r=>{try{const q=indexedDB.open('acad-shots',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>{idbDb=q.result;r(idbDb)};q.onerror=()=>r(null)}catch(e){r(null)}});
 const idbPut=(k,v)=>idb.then(d=>d?new Promise(r=>{try{const t=d.transaction('i','readwrite');t.objectStore('i').put(v,k);t.oncomplete=()=>r(1);t.onerror=()=>r(0)}catch(e){r(0)}}):0);
@@ -243,14 +369,18 @@ document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('drop',e=>{e.preventDefault();if(S.view==='rep')return;[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')).forEach(addShot)});
 const B=$('#body');
 B.addEventListener('input',e=>{const el=e.target,s=cs();
+if(el.dataset.fp){const m=curForm();m[el.dataset.fp]=el.value;if(el.dataset.fp==='name'){const c=document.querySelector(`[data-fsel="${m.id}"]`);if(c)c.textContent=el.value||'Untitled form'}save();return}
 if(el.dataset.st){s[el.dataset.st]=el.value;if(el.dataset.st==='title')nav();save();return}
 if(el.dataset.sh){const o=s.shots.find(x=>x.id===el.dataset.sh);if(o){o[el.dataset.sp]=el.value;save()}return}
 const fc=el.closest('[data-fid]');
-if(fc&&el.dataset.p){const f=s.fields.find(x=>x.id===fc.dataset.fid),p=el.dataset.p.split('.'),v=el.type==='checkbox'?(el.checked?1:0):el.value;
-if(p[1])f[p[0]][p[1]]=v;else f[p[0]]=v;if(p[0]==='type'&&v==='popup')normPop(f);save();if(p[0]==='type')main();return}
+if(fc&&'popt' in el.dataset){const f=findF(s,fc.dataset.fid);
+f.nopop=el.checked?0:1;
+save();main();return}
+if(fc&&el.dataset.p){const f=findF(s,fc.dataset.fid),p=el.dataset.p.split('.'),v=el.type==='checkbox'?(el.checked?1:0):el.value;
+if(p[1])f[p[0]][p[1]]=v;else f[p[0]]=v;if(p[0]==='type'&&v==='popup')normPop(f);save();if(p[0]==='type'||p[0]==='bpop')main();return}
 if(el.dataset.v){fv[el.dataset.v]=el.value;return}
 if(el.dataset.cb){fv[el.dataset.cb]='';ddl(el,el.value)}});
-function ddl(inp,q){const f=cs().fields.find(x=>x.id===inp.dataset.cb),dd=inp.nextElementSibling;
+function ddl(inp,q){const f=findF(cs(),inp.dataset.cb),dd=inp.nextElementSibling;
 const rows=lines(f.opts).filter(o=>o.toLowerCase().includes(q.toLowerCase()));
 dd.innerHTML=rows.map(o=>`<div data-o="${esc(o)}">${esc(o)}</div>`).join('')||'<div class="em">No matching records</div>';dd.hidden=false}
 B.addEventListener('focusin',e=>{if(e.target.dataset.cb){e.target.select();ddl(e.target,'')}});
@@ -259,23 +389,28 @@ B.addEventListener('mousedown',e=>{const o=e.target.closest('[data-o]');if(o){co
 B.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=cs(),fc=b.closest('[data-fid]');
 if(b.dataset.shd){const id=b.dataset.shd;if(b.dataset.arm){s.shots=s.shots.filter(x=>x.id!==id);delete IMG[id];idbDel(id);main()}else{b.dataset.arm=1;b.innerHTML=ic('x');setTimeout(()=>{b.dataset.arm='';b.innerHTML=ic('trash')},2000)}}
 else if(b.dataset.zoom){const ov=document.createElement('div');ov.className='ov lbx';ov.innerHTML=`<img src="${IMG[b.dataset.zoom]}" alt="">`;ov.onclick=()=>ov.remove();document.body.append(ov)}
-else if('addf' in b.dataset){s.fields.push(F('New field','text'));main()}
-else if(fc&&'fd' in b.dataset){s.fields=s.fields.filter(x=>x.id!==fc.dataset.fid);main()}
-else if(fc&&b.dataset.fm){const i=s.fields.findIndex(x=>x.id===fc.dataset.fid),j=i+ +b.dataset.fm;if(j>=0&&j<s.fields.length){[s.fields[i],s.fields[j]]=[s.fields[j],s.fields[i]];main()}}
-else if('fill' in b.dataset){s.fields.forEach(f=>fv[f.id]=f.val||f.def||'');main()}
-else if('clr' in b.dataset){initFv();main()}
-else if(b.dataset.pop)popup(b.dataset.pop)});
-B.addEventListener('submit',e=>{e.preventDefault();const s=cs();let ok=1;
-s.fields.forEach(f=>{const m=f.req&&!String(fv[f.id]||'').trim()?'Required':'';document.querySelector(`[data-e="${f.id}"]`).textContent=m;if(m)ok=0});
-if(!ok)return;const r={};s.fields.forEach(f=>r[f.id]=fv[f.id]);s.rows.push(r);initFv();main();toast('Saved')});
+else if('addf' in b.dataset)addField(s.id);
+else if(fc&&'fcopy' in b.dataset){fclip=JSON.stringify(findF(s,fc.dataset.fid));main();toast('Field copied')}
+else if('fpaste' in b.dataset){pasteField(fc&&fc.dataset.fid,b.closest('.sec'))}
+else if(fc&&'fd' in b.dataset){const L=listOf(fc.dataset.fid);if(L){L.splice(L.findIndex(x=>x.id===fc.dataset.fid),1);main()}}
+else if(fc&&b.dataset.fm){const L=listOf(fc.dataset.fid)||[],i=L.findIndex(x=>x.id===fc.dataset.fid),j=i+ +b.dataset.fm;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];main()}}
+else if('fill' in b.dataset){s.forms.find(x=>x.id===b.closest('form').dataset.form).fields.forEach(f=>fv[f.id]=f.val||f.def||'');main()}
+else if('clr' in b.dataset){s.forms.find(x=>x.id===b.closest('form').dataset.form).fields.forEach(f=>fv[f.id]=f.def||'');main()}
+else if(b.dataset.fsel){S.fid=b.dataset.fsel;main()}
+else if('addform' in b.dataset)addForm(s.id)
+else if('delform' in b.dataset){if(b.dataset.arm){const m=curForm();s.forms=s.forms.filter(x=>x.id!==m.id);S.fid=s.forms[0].id;initFv();main()}else{b.dataset.arm=1;b.innerHTML=ic('x');setTimeout(()=>{b.dataset.arm='';b.innerHTML=ic('trash')},2000)}}
+else if(b.dataset.pop)popup(b.dataset.pop);else if('addpb' in b.dataset)addDlg('btn',s.id);else if(b.dataset.pfa){const f=findF(s,b.dataset.pfa);f.pfields=f.pfields||[];f.pfields.push(F('New field','text'));main()}else if(b.dataset.bpop)btnPop(b.dataset.bpop)});
+B.addEventListener('submit',e=>{e.preventDefault();const s=cs(),m=s.forms.find(x=>x.id===e.target.dataset.form);if(!m)return;let ok=1;
+m.fields.forEach(f=>{const g=f.type!=='button'&&f.req&&!String(fv[f.id]||'').trim()?'Required':'';document.querySelector(`[data-e="${f.id}"]`).textContent=g;if(g)ok=0});
+if(!ok)return;const r={};m.fields.forEach(f=>r[f.id]=fv[f.id]);m.rows.push(r);m.fields.forEach(f=>fv[f.id]=f.def||'');main();toast('Saved')});
 const plural=l=>/y$/i.test(l)?l.replace(/y$/i,'ies'):l+'s';
-const popVal=i=>i.code+' – '+i.name;
+const popVal=i=>i.name?i.code+' – '+i.name:i.code;
 function popSync(f){f.opts=(f.items||[]).map(popVal).join('\n')}
 function normPop(f){f.pop=f.pop||{code:'',name:'',desc:''};
 if(!f.items||!f.items.length){f.items=lines(f.opts).map(o=>{const a=o.split(' – ');return{code:a[0],name:a.slice(1).join(' – '),desc:a[0]===f.pop.code?f.pop.desc:''}});
 if(!f.items.length&&f.pop.code)f.items=[{code:f.pop.code,name:f.pop.name,desc:f.pop.desc}]}
 popSync(f)}
-function norm(){S.view='dash';if(!S.containers||!S.containers.length)S.containers=[{id:'c1',name:'Registrar setup – subjects'},{id:'c2',name:'Grading system'}];S.steps.forEach(x=>{x.shots=x.shots||[];if(!S.containers.some(c=>c.id===x.cid))x.cid=S.containers[0].id});S.steps.forEach(s=>s.fields.forEach(f=>{if(f.type==='popup')normPop(f)}))}
+function norm(){S.view='dash';S.split=0;if(!S.containers||!S.containers.length)S.containers=[{id:'c1',name:'Registrar setup – subjects'}];S.steps.forEach(x=>{link(x);x.shots=x.shots||[];if(!S.containers.some(c=>c.id===x.cid))x.cid=S.containers[0].id});S.steps.forEach(s=>s.fields.forEach(f=>{if(f.type==='popup')normPop(f);else['opts','def','val'].forEach(k=>{if(f[k])f[k]=String(f[k]).replace(/( *–)+ *$/gm,'')})}))}
 function popup(fid){const f=cs().fields.find(x=>x.id===fid),P=f.pop,ov=document.createElement('div');ov.className='ov';
 const ttl=P.title||'Manage '+plural(f.label),sub=P.sub||'Add, edit, or delete '+plural(f.label.toLowerCase())+'.',blank={code:'',name:'',desc:''};
 let ei=-1,dr=f.items.some(i=>i.code===P.code)?{...blank}:{code:P.code||'',name:P.name||'',desc:P.desc||''};
@@ -299,23 +434,160 @@ const it={code:c,name:nm,desc:d};
 if(ei>=0){const old=popVal(f.items[ei]);f.items[ei]=it;if(fv[fid]===old)fv[fid]=popVal(it)}else{f.items.push(it);fv[fid]=popVal(it)}
 ei=-1;dr={...blank};popSync(f);save();draw();toast('Saved')}};
 draw();document.body.append(ov)}
-$('#head').addEventListener('input',e=>{if('mvc' in e.target.dataset){cs().cid=e.target.value;main();return}if(e.target.dataset.st){cs().title=e.target.value;nav();save()}});
+$('#head').addEventListener('input',e=>{if('mvc' in e.target.dataset){cs().cid=e.target.value;main();return}if(e.target.dataset.st){cs().title=e.target.value;nav();save()}if(e.target.dataset.mcn){const c=S.containers.find(x=>x.id===e.target.dataset.mcn);if(c){c.name=e.target.value;nav();save()}}});
 $('#head').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if('back' in b.dataset){S.view='';main()}else if(b.dataset.tab){S.tab=b.dataset.tab;S.view='';main()}
+if(b.dataset.sm)stepMenu(b.dataset.sm,b);else if('back' in b.dataset){S.view='';main()}else if('newstep' in b.dataset)addStep(cs().cid);else if(b.dataset.tab){S.tab=b.dataset.tab;S.view='';main()}
 else if(b.dataset.mv){const c=cs(),peers=S.steps.filter(x=>x.cid===c.cid),k=peers.indexOf(c)+ +b.dataset.mv;if(k>=0&&k<peers.length){const i=S.steps.indexOf(c),j=S.steps.indexOf(peers[k]);[S.steps[i],S.steps[j]]=[S.steps[j],S.steps[i]];main()}}
 else if('delstep' in b.dataset){if(b.dataset.arm){S.steps=S.steps.filter(x=>x.id!==S.cur);if(!S.steps.length)S.steps.push(step('New step','',[],S.containers[0].id));S.cur=S.steps[0].id;initFv();main()}else{b.dataset.arm=1;b.innerHTML=ic('x');setTimeout(()=>{b.dataset.arm='';b.innerHTML=ic('trash')},2000)}}});
+function mvC(id,d,to){const a=S.containers,i=a.findIndex(c=>c.id===id);if(i<0)return;const j=to!=null?to:i+d;if(j<0||j>=a.length||j===i)return;const[c]=a.splice(i,1);a.splice(j,0,c);main()}
+P.more='<g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></g>';P.tdata='<path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 10v9"/>';P.tui='<path d="M3 5h18v14H3zM3 9h18M7 13h6"/>';P.tshot='<path d="M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01"/>';P.copy='<path d="M9 9h11v11H9zM15 9V4H4v11h5"/>';P.erase='<path d="M7 20h13M5 16l9-11 6 5-8 10H8zM9.500 10.500l6 5"/>';P.paste='<path d="M9 4h6v3H9zM9 5H6v16h12V5h-3"/>';
+let clip=null,dragS=null;
+function copyStep(id,quiet){const x=S.steps.find(s=>s.id===id),im={};x.shots.forEach(o=>{if(IMG[o.id])im[o.id]=IMG[o.id]});clip={j:JSON.stringify(x),im};nav();if(!quiet)toast('Step copied. Press paste on a container')}
+function fresh(src){const m={};
+const scan=o=>{if(o&&typeof o==='object'){if(typeof o.id==='string')m[o.id]=uid();Object.values(o).forEach(scan)}};
+const has=k=>Object.prototype.hasOwnProperty.call(m,k);
+const swap=o=>Array.isArray(o)?o.map(swap):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[has(k)?m[k]:k,swap(v)])):typeof o==='string'&&has(o)?m[o]:o;
+scan(src);return{data:swap(src),m}}
+let fclip=null;
+function pasteField(after,sec){if(!fclip)return;const s=cs(),f=fresh(JSON.parse(fclip)).data;
+const L=after?listOf(after):sec&&sec.querySelector('[data-addpb]')?s.buttons:curForm().fields;
+const sub=L!==s.buttons&&!s.forms.some(x=>x.fields===L);
+if(L===s.buttons&&f.type!=='button')return toast('Only buttons go in page buttons');
+if(sub&&(f.type==='button'||f.type==='popup'))return toast('That type cannot go inside a popup');
+const i=L.findIndex(x=>x.id===after);if(!f.label.includes('(copy)'))f.label+=' (copy)';L.splice(i<0?L.length:i+1,0,f);fv[f.id]=f.def||'';fclip=null;main();save();toast('Field pasted')}
+function pasteStep(cid,after){if(!clip)return;const{data:src,m}=fresh(JSON.parse(clip.j));
+const t=link(src);t.cid=cid;
+if(S.steps.some(x=>x.cid===cid&&x.title===t.title))t.title+=' (copy)';
+Object.entries(clip.im).forEach(([o,d])=>{IMG[m[o]]=d;idbPut(m[o],d)});
+const i=S.steps.findIndex(x=>x.id===after);S.steps.splice(i<0?S.steps.length:i+1,0,t);
+const c=S.containers.find(x=>x.id===cid);if(c)c.col=false;S.cur=t.id;S.fid='';if(S.view!=='outline')S.view='';clip=null;initFv();main();save();toast('Step pasted')}
+function moveStep(id,d){const a=S.steps,x=a.find(s=>s.id===id),peers=a.filter(s=>s.cid===x.cid),y=peers[peers.indexOf(x)+d];if(!y)return;const i=a.indexOf(x),j=a.indexOf(y);[a[i],a[j]]=[a[j],a[i]];main();save()}
+function delStep(id){const x=S.steps.find(s=>s.id===id),i=S.steps.indexOf(x);S.steps.splice(i,1);if(!S.steps.length)S.steps.push(step('New step','',[],x.cid));if(S.cur===id){S.cur=(S.steps[i]||S.steps[i-1]).id;S.fid='';initFv()}main();save();toast('Step deleted')}
+function closeMenu(){const m=$('.smenu');if(m)m.remove()}
+function stepMenu(id,btn){closeMenu();const x=S.steps.find(s=>s.id===id),d=document.createElement('div');d.className='smenu';
+const items=[['Copy',()=>copyStep(id)],['Duplicate',()=>{const keep=clip;copyStep(id,1);pasteStep(x.cid,id);clip=keep;nav()}],clip&&['Paste below',()=>pasteStep(x.cid,id)],['Move up',()=>moveStep(id,-1)],['Move down',()=>moveStep(id,1)]].filter(Boolean);
+items.forEach(([n,run])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{closeMenu();run()};d.append(b)});
+const del=document.createElement('button');del.textContent='Delete';del.className='del';del.onclick=()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent='Click again to delete';return}closeMenu();delStep(id)};d.append(del);
+document.body.append(d);const r=btn.getBoundingClientRect();d.style.left=Math.max(8,Math.min(r.left,innerWidth-d.offsetWidth-8))+'px';d.style.top=Math.max(8,Math.min(r.bottom+2,innerHeight-d.offsetHeight-8))+'px';d.firstChild.focus()}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.smenu'))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+const clrS=()=>document.querySelectorAll('.sr.over,.ch.into').forEach(x=>x.classList.remove('over','after','into'));
+const below=(e,h)=>{const r=h.getBoundingClientRect();return e.clientY>r.top+r.height/2};
+$('#nav').addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('[data-sdrag]');if(!h)return;dragS=h.dataset.sdrag;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragS)});
+$('#nav').addEventListener('dragover',e=>{if(!dragS)return;const h=e.target.closest('[data-sdrag],[data-cdrag]');clrS();if(!h)return;e.preventDefault();if(h.dataset.cdrag)h.classList.add('into');else{h.classList.add('over');h.classList.toggle('after',below(e,h))}});
+$('#nav').addEventListener('drop',e=>{if(!dragS)return;const h=e.target.closest('[data-sdrag],[data-cdrag]'),id=dragS;dragS=null;clrS();if(!h||h.dataset.sdrag===id)return;e.preventDefault();const a=S.steps,x=a.find(s=>s.id===id),y=a.find(s=>s.id===h.dataset.sdrag);a.splice(a.indexOf(x),1);if(y){x.cid=y.cid;a.splice(a.indexOf(y)+(below(e,h)?1:0),0,x)}else{x.cid=h.dataset.cdrag;a.push(x)}main();save()});
+$('#nav').addEventListener('dragend',()=>{dragS=null;clrS()});
+let dragC=null;const clrDrag=()=>document.querySelectorAll('.ch.over,.ch.dragging').forEach(x=>x.classList.remove('over','after','dragging'));
+$('#nav').addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('[data-cdrag]');if(!h)return;dragC=h.dataset.cdrag;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragC);h.classList.add('dragging')});
+$('#nav').addEventListener('dragover',e=>{if(!dragC)return;const h=e.target.closest('[data-cdrag]');if(!h||h.dataset.cdrag===dragC)return;e.preventDefault();clrDrag();const r=h.getBoundingClientRect();h.classList.add('over');h.classList.toggle('after',e.clientY>r.top+r.height/2)});
+$('#nav').addEventListener('drop',e=>{if(!dragC)return;const h=e.target.closest('[data-cdrag]');if(!h)return;e.preventDefault();const a=S.containers,r=h.getBoundingClientRect(),from=a.findIndex(c=>c.id===dragC);let j=a.findIndex(c=>c.id===h.dataset.cdrag)+(e.clientY>r.top+r.height/2?1:0);if(from<j)j--;const id=dragC;dragC=null;clrDrag();mvC(id,0,j)});
+$('#nav').addEventListener('dragend',()=>{dragC=null;clrDrag()});
 $('#nav').addEventListener('input',e=>{const el=e.target;if(el.dataset.cn){S.containers.find(c=>c.id===el.dataset.cn).name=el.value;save()}});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
-if(D.s){S.cur=D.s;S.view='';initFv();main()}
-else if('dash' in D){S.view='dash';main()}
-else if('rep' in D){S.view='rep';main()}
+if(D.sm)stepMenu(D.sm,b);else if(D.paste)pasteStep(D.paste);else if(D.s){S.split=S.view==='outline'||(!S.view&&S.split)?1:0;S.cur=D.s;S.view='';initFv();main()}
+else if(D.mup||D.mdn){mvC(D.mup||D.mdn,D.mup?-1:1)}else if(D.mod){S.view='mod';S.mod=D.mod;main()}else if('dash' in D){S.view='dash';main()}
+else if('rep' in D){S.view='rep';main()}else if('ol' in D){S.view='outline';main()}else if('cmd' in D)palette();else if('imp' in D)impDlg();else if('exp' in D)expDlg()
 else if(D.tog){const c=S.containers.find(x=>x.id===D.tog);c.col=!c.col;nav();save()}
-else if(D.addin){const c=S.containers.find(x=>x.id===D.addin);c.col=false;const t=step('New step','',[],c.id);S.steps.push(t);S.cur=t.id;S.tab='data';S.view='';initFv();main();document.querySelector('.ttl').select()}
+else if(D.addin){const c=S.containers.find(x=>x.id===D.addin);c.col=false;const t=step('New step','',[],c.id);S.steps.push(t);S.cur=t.id;S.tab='data';keepOl();initFv();main();document.querySelector('.ttl').select()}
 else if('addc' in D){S.containers.push({id:uid(),name:'New container'});nav();save();const l=document.querySelectorAll('.cn');l[l.length-1].select()}
 else if(D.delc){if(D.arm){S.steps=S.steps.filter(x=>x.cid!==D.delc);S.containers=S.containers.filter(x=>x.id!==D.delc);if(!S.containers.length)S.containers.push({id:uid(),name:'New container'});if(!S.steps.length)S.steps.push(step('New step','',[],S.containers[0].id));if(!S.steps.some(x=>x.id===S.cur))S.cur=S.steps[0].id;initFv();main()}else{D.arm=1;b.innerHTML=ic('x');toast('Click again to delete this container and its steps');setTimeout(()=>{D.arm='';b.innerHTML=ic('trash')},2200)}}
-else if('rall' in D){if(D.arm){S=seed();norm();initFv();main()}else{D.arm=1;b.textContent='Click again to confirm';setTimeout(()=>{D.arm='';b.textContent='Reset to sample data'},2200)}}});
-B.addEventListener('click',e=>{const r=e.target.closest('[data-go]');if(r){S.cur=r.dataset.go;S.tab='shots';S.view='';initFv();main()}});
+else if('erase' in D){if(!D.arm){D.arm=1;b.innerHTML=ic('x');toast('Click again to erase all data');setTimeout(()=>{delete D.arm;b.innerHTML=ic('erase')},2000);return}
+Object.keys(IMG).forEach(k=>{idbDel(k);delete IMG[k]});const id=uid(),t=step('New step','',[],id);S={containers:[{id,name:'New container'}],steps:[t],cur:t.id,tab:'data',view:''};clip=fclip=null;initFv();main();save();toast('All data erased')}
+else if('rall' in D){if(D.arm){S=seed();norm();initFv();main()}else{D.arm=1;b.innerHTML=ic('x');toast('Click again to reset to sample data');setTimeout(()=>{D.arm='';b.innerHTML=ic('rst')},2200)}}});
+B.addEventListener('click',e=>{const hs=e.target.closest('[data-hide]');if(hs){S.hide=S.hide||{};S.hide[hs.dataset.hide]=!S.hide[hs.dataset.hide];save();const t=B.scrollTop;main();B.scrollTop=t;return}const ma=e.target.closest('[data-modadd]');if(ma){addStep(ma.dataset.modadd);return}const r=e.target.closest('[data-go]');if(r){S.split=0;S.cur=r.dataset.go;S.tab='shots';S.view='';initFv();main()}});
 B.addEventListener('click',e=>{const t=e.target.closest('[data-dtog]');if(t){const c=S.containers.find(x=>x.id===t.dataset.dtog);c.open=!c.open;main()}});
 B.addEventListener('change',e=>{if(e.target.dataset.file){[...e.target.files].forEach(addShot);e.target.value=''}});
+
+const typeName=t=>(T.find(x=>x[0]===t)||[])[1]||t;
+function outline(){const fr=(f,sid,mid,c)=>`<div class="olf${c}" data-ostep="${sid}" data-ofm="${mid}" data-of="${f.id}"><span>${nm(f.label)}${f.req?' <b style="color:var(--ac)">*</b>':''}</span><span class="tag">${esc(typeName(f.type))}</span></div>`;
+return S.containers.map((c,ci)=>{const ss=S.steps.filter(x=>x.cid===c.id);return `<div class="ol"><div class="olc"><button class="ib" data-otog="${c.id}" aria-expanded="${!c.col}" title="${c.col?'Show':'Hide'}">${ic(c.col?'right':'down')}</button><b>${esc(c.name)}</b><span class="mut">${ss.length} steps</span><button class="ib" data-omv="${c.id}" data-d="-1" title="Move up"${ci?'':' disabled'}>${ic('up')}</button><button class="ib" data-omv="${c.id}" data-d="1" title="Move down"${ci<S.containers.length-1?'':' disabled'}>${ic('down')}</button><button class="ib" data-oadd="${c.id}" title="Add step">${ic('plus')}</button></div>`+(c.col?'':ss.map((x,i)=>{const mu=x.forms.length>1;return `<div class="olr" data-ostep="${x.id}"><em>${i+1}</em><span>${nm(x.title)||'Untitled'}</span><span class="mut">${mu?x.forms.length+' forms, ':''}${x.fields.length} fields</span><button class="ib" data-ofmadd="${x.id}" title="Add form">${ic('form')}</button><button class="ib" data-opb="${x.id}" title="Add page button" aria-label="Add page button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M12 9v6M9 12h6"/></svg></button><button class="ib" data-ofadd="${x.id}" title="Add field">${ic('plus')}</button></div>`+x.buttons.map(f=>fr(f,x.id,'','')).join('')+(mu?x.forms.map(m=>`<div class="olf fm" data-ostep="${x.id}" data-ofm="${m.id}">${nm(m.name)||'Untitled form'}<span class="mut">${m.fields.length} fields</span></div>`+m.fields.map(f=>fr(f,x.id,m.id,' in')).join('')).join(''):x.fields.map(f=>fr(f,x.id,x.forms[0].id,'')).join(''))}).join('')||'<div class="mut ne">No steps yet</div>')+'</div>'}).join('')}
+B.addEventListener('click',e=>{const a=e.target.closest('[data-opb],[data-ocopy],[data-oadd],[data-ofadd],[data-ofmadd],[data-ostep]');if(!a||a.dataset.ocopy)return;
+if(a.dataset.opb){addDlg('btn',a.dataset.opb);return}
+const d=a.dataset;
+if(d.oadd)addStep(d.oadd);else if(d.ofmadd)addForm(d.ofmadd);else if(d.ofadd)addField(d.ofadd);else{S.cur=d.ostep;S.fid=d.ofm||'';S.tab='data';S.view='';S.split=1;initFv();main();if(d.of)document.querySelector(`.spl-r [data-fid="${d.of}"]`)?.scrollIntoView({block:'center'})}});
+B.addEventListener('click',e=>{const t=e.target.closest('[data-otog]'),m=e.target.closest('[data-omv]');if(!t&&!m)return;const y=$('.spl-l')?.scrollTop;if(t){const c=S.containers.find(c=>c.id===t.dataset.otog);c.col=!c.col;main()}else mvC(m.dataset.omv,+m.dataset.d);if(y!=null&&$('.spl-l'))$('.spl-l').scrollTop=y});
+B.addEventListener('pointerdown',e=>{const h=e.target.closest('.spl-h');if(!h)return;e.preventDefault();const w=h.parentNode;h.setPointerCapture(e.pointerId);h.classList.add('on');
+h.onpointermove=v=>{const b=w.getBoundingClientRect();S.lw=Math.round(Math.max(260,Math.min(b.width-320,v.clientX-b.left)));w.style.setProperty('--lw',S.lw+'px')};
+h.onlostpointercapture=()=>{h.onpointermove=null;h.classList.remove('on');save()}});
+B.addEventListener('dblclick',e=>{if(e.target.closest('.spl-h')){S.lw=390;e.target.parentNode.style.setProperty('--lw','390px');save()}});
+B.addEventListener('click',e=>{const b=e.target.closest('[data-ocopy]');if(b)stepMenu(b.dataset.ocopy,b)});
+B.addEventListener('click',e=>{if(e.target.closest('[data-unsplit]')){S.split=0;S.view='outline';main()}});
+
+function findF(s,id){for(const f of s.fields.concat(s.buttons||[])){if(f.id===id)return f;const p=(f.pfields||[]).find(x=>x.id===id);if(p)return p}}
+function listOf(id){const s=cs(),m=curForm();if(s.buttons.some(f=>f.id===id))return s.buttons;if(m.fields.some(f=>f.id===id))return m.fields;for(const f of m.fields.concat(s.buttons))if((f.pfields||[]).some(x=>x.id===id))return f.pfields;return null}
+function btnBlock(f){return f.type!=='button'?'':`<div class="row" style="gap:14px;flex-wrap:wrap"><label class="ck"><input type="checkbox" data-p="bpop"${f.bpop?' checked':''}>Opens a popup when clicked</label><label class="ck"><input type="checkbox" data-p="prim"${f.prim?' checked':''}>Highlight (accent color)</label></div>`+(f.bpop?`<div class="g2"><div><label>Popup title</label><input data-p="ptitle" value="${esc(f.ptitle||'')}" placeholder="${esc(f.label)}"></div><div><label>Popup subtitle</label><input data-p="psub" value="${esc(f.psub||'')}"></div></div><div><label>Popup save button text</label><input data-p="pbtn" value="${esc(f.pbtn||'')}" placeholder="Save"></div><div class="sh"><b>Popup fields</b><button class="btn" data-pfa="${f.id}">${ic('plus')}Add popup field</button></div>${(f.pfields||[]).map(x=>fcard(x,1)).join('')||'<div class="mut">No popup fields yet. Add the first one.</div>'}`:'')}
+function btnPop(id){const f=findF(cs(),id);if(!f)return;if(!f.bpop)return toast(f.label||'Button');
+const pf=f.pfields||[];pf.forEach(x=>fv[x.id]=x.def||'');const ov=document.createElement('div');ov.className='ov';
+const draw=()=>{ov.innerHTML=`<div class="modal wide"><div class="mh"><div><h3>${esc(f.ptitle||f.label)}</h3><div>${esc(f.psub||'')}</div></div><button class="ib" data-bx title="Close">${ic('x')}</button></div><div class="mb"${pf.some(x=>x.type==='search')?' style="min-height:240px"':''}>${pf.map(x=>`<div class="fld"><label>${esc(x.label)}${x.req?' <b>*</b>':''}</label>${ctl(x)}${lines(x.notes).map(n=>`<div class="hint">${esc(n)}</div>`).join('')}<div class="err" data-e="${x.id}"></div></div>`).join('')||'<div class="mut">No popup fields yet. Add them on the Test data tab.</div>'}</div><div class="mf" style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap">${pf.length?'<button class="btn" data-bfill>Fill test values</button>':''}<button class="btn" data-bx>Cancel</button><button class="btn p" data-bok>${esc(f.pbtn||'Save')}</button></div></div>`};
+ov.onmousedown=e=>{if(e.target===ov)ov.remove()};ov.addEventListener('keydown',e=>{if(e.key==='Escape')ov.remove()});
+ov.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if('bx' in b.dataset)ov.remove();
+else if('bfill' in b.dataset){pf.forEach(x=>fv[x.id]=x.val||x.def||'');draw()}
+else if('bok' in b.dataset){let ok=1;pf.forEach(x=>{const g=x.req&&!String(fv[x.id]||'').trim()?'Required':'';ov.querySelector(`[data-e="${x.id}"]`).textContent=g;if(g)ok=0});if(!ok)return;
+(f.prows=f.prows||[]).push(Object.fromEntries(pf.map(x=>[x.id,fv[x.id]])));ov.remove();main();toast('Saved')}};
+draw();B.append(ov)}
+function curForm(){const s=cs();return s.forms.find(f=>f.id===S.fid)||s.forms[0]}
+function addDlg(kind,sid){const x=S.steps.find(s=>s.id===sid)||cs(),m=x.forms.find(m=>m.id===S.fid)||x.forms[0],ov=document.createElement('div');ov.className='ov';
+const title={btn:'Add page button',field:'Add field',form:'Add form'}[kind];
+ov.innerHTML=`<div class="modal"><div class="mh"><div><h3>${title}</h3><div>${esc(x.title)}${kind==='field'?' · '+esc(m.name):''}</div></div><button class="ib" data-x title="Close">${ic('x')}</button></div><div class="mb"><div class="fld"><label>${kind==='form'?'Form name':'Label'} <b>*</b></label><input id="nb"></div>${kind==='field'?`<div class="fld"><label>Type</label><select id="nt">${T.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select></div><label class="ck"><input type="checkbox" id="np">Required</label>`:kind==='btn'?'<label class="ck"><input type="checkbox" id="np">Highlight (accent color)</label>':''}</div><div class="mf" style="display:flex;gap:6px;justify-content:flex-end"><button class="btn" data-x>Cancel</button><button class="btn p" data-ok>Save</button></div></div>`;
+document.body.append(ov);const i=ov.querySelector('#nb');if(kind==='form')i.value='Form '+(x.forms.length+1);i.focus();i.select();
+const ok=()=>{const v=i.value.trim(),on=ov.querySelector('#np')?.checked?1:0;if(!v){toast('Enter a name');i.focus();return}let o;
+if(kind==='form'){o={id:uid(),name:v,sample:'',fields:[],rows:[]};x.forms.push(o);if(x.id===S.cur)S.fid=o.id}
+else if(kind==='field'){o=F(v,ov.querySelector('#nt').value,{req:on});if(o.type==='popup')normPop(o);m.fields.push(o)}
+else{o=F(v,'button',{prim:on});x.buttons.push(o);S.hide=S.hide||{};S.hide.pb=false}
+ov.remove();main();save();toast(title.slice(4).replace(/^./,c=>c.toUpperCase())+' added');
+const row=document.querySelector(kind==='form'?`.olf.fm[data-ofm="${o.id}"],[data-fsel="${o.id}"]`:`.olf[data-of="${o.id}"],[data-fid="${o.id}"]`);if(row){row.scrollIntoView({block:'center'});row.classList.add('flash')}};
+ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]'))ov.remove();else if(e.target.closest('[data-ok]'))ok()};
+ov.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')ov.remove();else if(e.key==='Enter'&&e.target===i){e.preventDefault();ok()}}}
+function keepOl(){if(S.view==='outline')S.split=1;S.view=''}
+function addForm(sid){addDlg('form',sid)}
+function addStep(cid){const c=S.containers.find(x=>x.id===cid)||S.containers[0];c.col=false;const t=step('New step','',[],c.id);S.steps.push(t);S.cur=t.id;S.tab='data';keepOl();initFv();main();const e=$('.ttl');if(e)e.select()}
+function addField(sid){if(sid&&sid!==S.cur)S.fid='';addDlg('field',sid)}
+function addContainer(){S.containers.push({id:uid(),name:'New container'});S.view=S.view==='rep'?'':S.view;main();const l=document.querySelectorAll('.cn');l[l.length-1].select()}
+const go=(v,t)=>()=>{if(t)S.tab=t;S.view=v;initFv();main()};
+const CMDS=[
+{n:'New step',k:'Alt+N',code:'KeyN',run:()=>addStep(cs().cid)},
+{n:'New container',k:'Alt+Shift+N',code:'KeyN',shift:1,run:addContainer},
+{n:'Add field to current step',k:'Alt+F',code:'KeyF',run:()=>addField()},
+{n:'New form in current step',k:'Alt+Shift+F',code:'KeyF',shift:1,run:()=>addForm()},
+{n:'Go to Outline',k:'Alt+O',code:'KeyO',run:go('outline')},
+{n:'Go to Dashboard',k:'Alt+D',code:'KeyD',run:go('dash')},
+{n:'Tab: Test data',k:'Alt+1',code:'Digit1',run:go('','data')},
+{n:'Tab: User interface',k:'Alt+2',code:'Digit2',run:go('','ui')},
+{n:'Tab: Screenshots',k:'Alt+3',code:'Digit3',run:go('','shots')},
+{n:'Import',k:'Alt+I',code:'KeyI',run:()=>impDlg()},
+{n:'Export',k:'Alt+E',code:'KeyE',run:()=>expDlg()},
+{n:'Report (PDF)',k:'Alt+P',code:'KeyP',run:go('rep')}];
+document.addEventListener('keydown',e=>{const ty=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();palette();return}
+if(e.key==='/'&&!ty&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();palette();return}
+if(e.altKey&&!e.ctrlKey&&!e.metaKey&&!$('.ov')){const c=CMDS.find(c=>c.code===e.code&&!!c.shift===e.shiftKey);if(c){e.preventDefault();c.run()}}});
+function palette(){if($('#pal'))return;const ov=document.createElement('div');ov.className='ov';ov.id='pal';ov.style.alignItems='flex-start';
+ov.innerHTML='<div class="modal wide" style="margin-top:10vh"><input id="pq" placeholder="Type a command" style="height:32px;border:0;border-bottom:1px solid var(--line);border-radius:4px 4px 0 0" autocomplete="off"><div id="pl" style="overflow:auto;max-height:50vh"></div></div>';
+let q='',i=0;const list=()=>CMDS.filter(c=>c.n.toLowerCase().includes(q));
+const draw=()=>{const l=list();i=Math.max(0,Math.min(i,l.length-1));ov.querySelector('#pl').innerHTML=l.map((c,k)=>`<div class="pi${k===i?' on':''}" data-k="${k}"><span>${c.n}</span><span class="mut">${c.k}</span></div>`).join('')||'<div class="pi mut">No command</div>'};
+const run=k=>{const c=list()[k];ov.remove();if(c)setTimeout(c.run,0)};
+ov.onmousedown=e=>{if(e.target===ov)ov.remove();const r=e.target.closest('[data-k]');if(r){e.preventDefault();run(+r.dataset.k)}};
+const inp=ov.querySelector('#pq');inp.oninput=()=>{q=inp.value.toLowerCase();i=0;draw()};
+inp.onkeydown=e=>{const n=list().length;if(e.key==='ArrowDown'){e.preventDefault();i=(i+1)%n;draw()}else if(e.key==='ArrowUp'){e.preventDefault();i=(i-1+n)%n;draw()}else if(e.key==='Enter'){e.preventDefault();run(i)}else if(e.key==='Escape')ov.remove()};
+document.body.append(ov);draw();inp.focus()}
+function dlg(t,body,foot){const ov=document.createElement('div');ov.className='ov';ov.innerHTML=`<div class="modal wide"><div class="mh"><div><h3>${t}</h3></div><button class="ib" data-x title="Close">${ic('x')}</button></div><div class="mb">${body}</div><div class="mf">${foot}</div></div>`;ov.onmousedown=e=>{if(e.target===ov)ov.remove()};ov.addEventListener('keydown',e=>{if(e.key==='Escape')ov.remove()});document.body.append(ov);return ov}
+const snap=inc=>{const im={};if(inc)S.steps.forEach(x=>x.shots.forEach(o=>{if(IMG[o.id])im[o.id]=IMG[o.id]}));return JSON.stringify({app:'test-data-builder',v:1,state:{containers:S.containers,steps:inc?S.steps:S.steps.map(x=>({...x,shots:[]}))},images:im})};
+function expDlg(){const nf=S.steps.reduce((a,x)=>a+x.fields.length,0),ns=S.steps.reduce((a,x)=>a+x.shots.length,0);
+const ov=dlg('Export',`<div class="mut" style="margin-bottom:8px">${S.containers.length} containers, ${S.steps.length} steps, ${nf} fields, ${ns} screenshots</div><label class="ck"><input type="checkbox" id="ei" checked>Include screenshots</label>`,'<button class="btn" data-c>Copy JSON</button> <button class="btn p" data-d>Download .json</button>');
+const get=()=>snap(ov.querySelector('#ei').checked);
+ov.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if('x' in b.dataset)ov.remove();
+else if('c' in b.dataset){try{navigator.clipboard.writeText(get()).then(()=>toast('Copied'),()=>toast('Copy blocked, use Download'))}catch(x){toast('Copy blocked, use Download')}}
+else if('d' in b.dataset){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([get()],{type:'application/json'}));a.download='test-data-builder.json';a.click();toast('Exported')}}}
+function impDlg(){const ov=dlg('Import',`<div class="drop">Choose an exported .json file or paste it below.<br><label class="btn" style="margin-top:8px">${ic('plus')}Choose file<input type="file" accept=".json,application/json" hidden id="if"></label></div><textarea id="it" style="height:110px" placeholder="Paste exported JSON"></textarea><div class="row" style="margin-top:8px;gap:14px"><label class="ck"><input type="radio" name="im" value="merge" checked>Add to existing</label><label class="ck"><input type="radio" name="im" value="replace">Replace everything</label></div>`,'<button class="btn p" data-ok>Import</button>');
+ov.querySelector('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{ov.querySelector('#it').value=r.result};r.readAsText(f)};
+ov.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x' in b.dataset)ov.remove();else if('ok' in b.dataset&&doImport(ov.querySelector('#it').value,ov.querySelector('[name=im]:checked').value))ov.remove()}}
+function doImport(txt,mode){let d;try{d=JSON.parse(txt)}catch(e){toast('Not valid JSON');return 0}
+const st=d&&(d.state||d);if(!st||!Array.isArray(st.steps)||!Array.isArray(st.containers)||!st.steps.length){toast('Not a Test Data Builder export');return 0}
+const im=d.images||{};
+if(mode==='replace'){Object.keys(IMG).forEach(k=>{idbDel(k);delete IMG[k]});st.steps.forEach(x=>(x.shots||[]).forEach(o=>{if(im[o.id]){IMG[o.id]=im[o.id];idbPut(o.id,im[o.id])}}));S={containers:st.containers,steps:st.steps,cur:st.steps[0].id,tab:'data'}}
+else{const m={};st.containers.forEach(c=>{const id=uid();m[c.id]=id;S.containers.push({...c,id})});st.steps.forEach(x=>{const shots=(x.shots||[]).map(o=>{const id=uid();if(im[o.id]){IMG[id]=im[o.id];idbPut(id,im[o.id])}return{...o,id}});S.steps.push({...x,id:uid(),cid:m[x.cid]||S.containers[0].id,shots})})}
+norm();initFv();main();toast('Imported');return 1}
 norm();initFv();main();idbAll().then(m=>{Object.assign(IMG,m);main()});
 </script></body></html>
