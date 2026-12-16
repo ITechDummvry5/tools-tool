@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic Table + Solver</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a; --panel: #121212; --raise: #1a1a1a;
+    --line: #262626; --line2: #3a3a3a;
+    --fg: #f5f5f5; --mut: #8c8c8c; --dim: #5e5e5e;
+    --r: 8px; --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: dark; }
+  body { background: var(--bg); color: var(--fg); font: 400 11px/1.5 Inter, system-ui, sans-serif; padding: 24px 16px 40px; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+  /* ---- page container ---- */
+  .container { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .top h1 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+  .top p { color: var(--mut); font-size: 11px; margin-top: 2px; }
+  .tools { display: flex; gap: 8px; align-items: center; }
+  .search { width: 200px; padding: 6px 10px; font-size: 11px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); outline: none; }
+  .search::placeholder { color: var(--dim); }
+  .search:focus { border-color: var(--fg); }
+  .btn { padding: 6px 12px; font-size: 11px; font-weight: 600; background: var(--fg); color: #000; border: 1px solid var(--fg); border-radius: var(--r); transition: background .15s; }
+  .btn:hover { background: #d4d4d4; }
+  .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line2); font-weight: 500; }
+  .btn.ghost:hover { background: var(--raise); border-color: var(--mut); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 4px; }
+  .legend button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; font-size: 11px; color: var(--mut);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 99px; transition: .15s; }
+  .legend button:hover, .legend button:focus-visible { color: var(--fg); border-color: var(--mut); }
+  .legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgb(255 255 255 / .3); }
+
+  /* ---- table ---- */
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow-x: auto; }
+  .pt { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(7, auto) 14px repeat(2, auto);
+    gap: 4px; min-width: 820px; }
+  .el { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 6px; box-shadow: inset 0 -2px 0 var(--c);
+    color: var(--fg); overflow: hidden; transition: background .15s, border-color .15s, opacity .15s; text-align: center; }
+  .el:hover, .el:focus-visible { background: var(--raise); border-color: var(--fg); z-index: 2; }
+  .el.dim { opacity: .14; }
+  .el .n { position: absolute; top: 3px; left: 5px; font-size: 8.5px; color: var(--mut); }
+  .el b { font-size: clamp(12px, 1.5vw, 17px); font-weight: 600; line-height: 1.1; }
+  .el i { max-width: 94%; margin-top: 1px; font-style: normal; font-size: 7.5px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .el.ph { cursor: default; border-style: dashed; background: transparent; box-shadow: none; }
+  .el.ph:hover { border-color: var(--line); background: transparent; }
+
+  /* ---- dialogs ---- */
+  dialog { color: var(--fg); background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; padding: 0; margin: auto;
+    max-height: calc(100vh - 24px); overflow: auto; box-shadow: 0 24px 60px rgb(0 0 0 / .6); }
+  dialog::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(2px); }
+  .dh { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .dh h2 { font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .dh .sub { color: var(--mut); font-size: 11px; }
+  .dh .grow { flex: 1; min-width: 0; }
+  .x { width: 24px; height: 24px; display: grid; place-items: center; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--mut); font-size: 16px; line-height: 1; }
+  .x:hover { color: var(--fg); border-color: var(--mut); }
+  .badge { width: 40px; height: 40px; flex: none; display: grid; place-items: center; position: relative; font-size: 16px; font-weight: 700;
+    background: var(--bg); border: 1px solid var(--line2); border-radius: 8px; box-shadow: inset 0 -3px 0 var(--c); }
+  .badge small { position: absolute; top: 3px; left: 5px; font-size: 8.5px; font-weight: 500; color: var(--mut); }
+  .db { padding: 12px 14px; }
+  .df { display: flex; justify-content: space-between; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--line); }
+
+  /* element popup */
+  .m { width: 540px; max-width: calc(100vw - 24px); }
+  .m .cols { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 520px) { .m .cols { grid-template-columns: 1fr; } }
+  .m svg { width: 100%; display: block; }
+  .orb { fill: none; stroke: var(--line2); }
+  .m .tags { display: flex; justify-content: center; gap: 10px; margin-top: 6px; color: var(--mut); font-size: 11px; }
+  .solve { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  .solve span { margin-right: 4px; color: var(--mut); }
+  .solve button { padding: 3px 9px; color: var(--fg); background: none; border: 1px solid var(--line2); border-radius: 99px; font-size: 11px; }
+  .solve button:hover { background: var(--fg); color: #000; border-color: var(--fg); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .facts div { padding: 7px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  .facts .w { grid-column: 1 / -1; }
+  .facts dt { color: var(--mut); font-size: 11px; }
+  .facts dd { font-size: 11px; font-weight: 500; overflow-wrap: anywhere; }
+
+  /* solver popup */
+  .solver { width: 460px; max-width: calc(100vw - 24px); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 14px 0; }
+  .tabs button { flex: none; padding: 4px 10px; color: var(--mut); background: none; border: 1px solid var(--line); border-radius: 99px; font-size: 11px; }
+  .tabs button:hover { color: var(--fg); border-color: var(--mut); }
+  .tabs button.on { color: #000; background: var(--fg); border-color: var(--fg); font-weight: 600; }
+  .guide { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; margin-bottom: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); }
+  .guide code { font: 600 11px/1.6 Inter, system-ui, sans-serif; }
+  .guide p { color: var(--mut); font-size: 11px; }
+  .guide .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .guide .btn { padding: 3px 9px; font-size: 11px; }
+  .samples { display: flex; gap: 4px; flex: none; }
+  .hint { color: var(--mut); font-size: 11px; margin-bottom: 8px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .fields label { display: block; font-size: 11px; color: var(--mut); }
+  .fields label.w { grid-column: 1 / -1; }
+  .fields input { display: block; width: 100%; margin-top: 3px; padding: 6px 9px; background: var(--bg); border: 1px solid var(--line2); border-radius: 6px; font-size: 11px; color: var(--fg); outline: none; }
+  .fields input::placeholder { color: var(--dim); }
+  .fields input:focus { border-color: var(--fg); }
+  .out { margin-top: 12px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); font-size: 11px; min-height: 40px; }
+  .out .big { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .out table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 11px; }
+  .out td { padding: 4px 2px; border-top: 1px solid var(--line); }
+  .out td:last-child { text-align: right; }
+  .out .mut { color: var(--dim); font-size: 11px; }
+  .err { color: #d4d4d4; font-size: 11px; }
+  .err::before { content: "! "; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="top">
+    <div><h1>Periodic Table</h1><p>Click an element for its atom model and details.</p></div>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search name, symbol or number" aria-label="Search elements" autocomplete="off">
+      <button class="btn" id="open-solver" type="button">Solver</button>
+    </div>
+  </header>
+  <nav class="legend" id="legend" aria-label="Categories"></nav>
+  <div class="card"><main class="pt" id="pt"></main></div>
+</div>
+
+<script>
+// ---------- data: symbol name mass ----------
+const D = ("H Hydrogen 1.008,He Helium 4.0026,Li Lithium 6.94,Be Beryllium 9.0122,B Boron 10.81,C Carbon 12.011,N Nitrogen 14.007,O Oxygen 15.999,F Fluorine 18.998,Ne Neon 20.18," +
+"Na Sodium 22.99,Mg Magnesium 24.305,Al Aluminium 26.982,Si Silicon 28.085,P Phosphorus 30.974,S Sulfur 32.06,Cl Chlorine 35.45,Ar Argon 39.948,K Potassium 39.098,Ca Calcium 40.078," +
+"Sc Scandium 44.956,Ti Titanium 47.867,V Vanadium 50.942,Cr Chromium 51.996,Mn Manganese 54.938,Fe Iron 55.845,Co Cobalt 58.933,Ni Nickel 58.693,Cu Copper 63.546,Zn Zinc 65.38," +
+"Ga Gallium 69.723,Ge Germanium 72.63,As Arsenic 74.922,Se Selenium 78.971,Br Bromine 79.904,Kr Krypton 83.798,Rb Rubidium 85.468,Sr Strontium 87.62,Y Yttrium 88.906,Zr Zirconium 91.224," +
+"Nb Niobium 92.906,Mo Molybdenum 95.95,Tc Technetium 98,Ru Ruthenium 101.07,Rh Rhodium 102.91,Pd Palladium 106.42,Ag Silver 107.87,Cd Cadmium 112.41,In Indium 114.82,Sn Tin 118.71," +
+"Sb Antimony 121.76,Te Tellurium 127.6,I Iodine 126.9,Xe Xenon 131.29,Cs Caesium 132.91,Ba Barium 137.33,La Lanthanum 138.91,Ce Cerium 140.12,Pr Praseodymium 140.91,Nd Neodymium 144.24," +
+"Pm Promethium 145,Sm Samarium 150.36,Eu Europium 151.96,Gd Gadolinium 157.25,Tb Terbium 158.93,Dy Dysprosium 162.5,Ho Holmium 164.93,Er Erbium 167.26,Tm Thulium 168.93,Yb Ytterbium 173.05," +
+"Lu Lutetium 174.97,Hf Hafnium 178.49,Ta Tantalum 180.95,W Tungsten 183.84,Re Rhenium 186.21,Os Osmium 190.23,Ir Iridium 192.22,Pt Platinum 195.08,Au Gold 196.97,Hg Mercury 200.59," +
+"Tl Thallium 204.38,Pb Lead 207.2,Bi Bismuth 208.98,Po Polonium 209,At Astatine 210,Rn Radon 222,Fr Francium 223,Ra Radium 226,Ac Actinium 227,Th Thorium 232.04," +
+"Pa Protactinium 231.04,U Uranium 238.03,Np Neptunium 237,Pu Plutonium 244,Am Americium 243,Cm Curium 247,Bk Berkelium 247,Cf Californium 251,Es Einsteinium 252,Fm Fermium 257," +
+"Md Mendelevium 258,No Nobelium 259,Lr Lawrencium 266,Rf Rutherfordium 267,Db Dubnium 268,Sg Seaborgium 269,Bh Bohrium 270,Hs Hassium 269,Mt Meitnerium 278,Ds Darmstadtium 281," +
+"Rg Roentgenium 282,Cn Copernicium 285,Nh Nihonium 286,Fl Flerovium 289,Mc Moscovium 290,Lv Livermorium 293,Ts Tennessine 294,Og Oganesson 294")
+  .split(",").map((s, i) => { const [sym, name, mass] = s.split(" "); return { z: i + 1, sym, name, mass: +mass }; });
+
+const CAT = {
+  alkali: ["Alkali metals", "#f5f5f5"], earth: ["Alkaline earth", "#dcdcdc"],
+  trans: ["Transition metals", "#c2c2c2"], lan: ["Lanthanoids", "#a8a8a8"],
+  act: ["Actinoids", "#919191"], post: ["Post-transition", "#7c7c7c"],
+  meta: ["Metalloids", "#6a6a6a"], other: ["Other nonmetals", "#5a5a5a"],
+  noble: ["Noble gases", "#4c4c4c"], unk: ["Unknown", "#404040"]
+};
+const SET = s => new Set(s.split(" "));
+const ONM = SET("H C N O P S Se F Cl Br I"), MTL = SET("B Si Ge As Sb Te At"), PTM = SET("Al Ga In Sn Tl Pb Bi Po");
+const MASS = {}; D.forEach(e => (MASS[e.sym] = e.mass));
+
+function pos(z) {
+  if (z === 1) return [1, 1];
+  if (z === 2) return [1, 18];
+  if (z >= 57 && z <= 71) return [9, z - 54];
+  if (z >= 89 && z <= 103) return [10, z - 86];
+  const p = z < 11 ? 2 : z < 19 ? 3 : z < 37 ? 4 : z < 55 ? 5 : z < 87 ? 6 : 7;
+  const i = z - [0, 0, 3, 11, 19, 37, 55, 87][p];
+  if (p < 4) return [p, i < 2 ? i + 1 : i + 11];
+  if (p < 6) return [p, i + 1];
+  return [p, i < 2 ? i + 1 : i - 13];
+}
+function cat(e, col) {
+  const z = e.z;
+  if (z >= 109) return "unk";
+  if (z >= 57 && z <= 71) return "lan";
+  if (z >= 89 && z <= 103) return "act";
+  if (col === 18) return "noble";
+  if (ONM.has(e.sym)) return "other";
+  if (MTL.has(e.sym)) return "meta";
+  if (PTM.has(e.sym)) return "post";
+  return col === 1 ? "alkali" : col === 2 ? "earth" : "trans";
+}
+
+// ---------- electron configuration (Madelung order + known exceptions) ----------
+const ORD = "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p".split(" "), CAP = { s: 2, p: 6, d: 10, f: 14 };
+const EX = { Cr: "4s1 3d5", Cu: "4s1 3d10", Nb: "5s1 4d4", Mo: "5s1 4d5", Ru: "5s1 4d7", Rh: "5s1 4d8", Pd: "5s0 4d10", Ag: "5s1 4d10",
+  La: "5d1 4f0", Ce: "4f1 5d1", Gd: "4f7 5d1", Pt: "6s1 5d9", Au: "6s1 5d10", Ac: "6d1 5f0", Th: "6d2 5f0", Pa: "5f2 6d1", U: "5f3 6d1", Np: "5f4 6d1", Cm: "5f7 6d1" };
+function config(e) {
+  let left = e.z, last; const c = {};
+  ORD.forEach(o => { const k = Math.min(left, CAP[o[1]]); if (k > 0) { c[o] = k; left -= k; last = o; } });
+  (EX[e.sym] || "").split(" ").filter(Boolean).forEach(t => (c[t.slice(0, 2)] = +t.slice(2)));
+  const shells = [];
+  ORD.forEach(o => { if (c[o]) shells[+o[0] - 1] = (shells[+o[0] - 1] || 0) + c[o]; });
+  return { c, shells: shells.filter(Boolean), block: last[1] };
+}
+
+// ---------- table ----------
+const pt = document.getElementById("pt"), tiles = [];
+function tile(r, c, t, html, extra = "", tag = "button") {
+  const d = document.createElement(extra.includes("ph") ? "div" : tag);
+  d.className = "el " + extra; d.dataset.t = t;
+  d.style.cssText = `grid-area:${r}/${c};--c:${CAT[t][1]}`;
+  d.innerHTML = html; pt.append(d); tiles.push(d);
+  return d;
+}
+const byZ = {};
+D.forEach(e => {
+  const [r, c] = pos(e.z); e.col = c; e.t = cat(e, c);
+  const d = tile(r, c, e.t, `<span class="n">${e.z}</span><b>${e.sym}</b><i>${e.name}</i>`);
+  d.title = `${e.name} · ${e.mass}`; d.type = "button";
+  d.onclick = () => openEl(e);
+  e.tile = d; byZ[e.z] = e;
+});
+tile(6, 3, "lan", `<b style="font-size:11px">57–71</b><i>Lanthanoids</i>`, "ph");
+tile(7, 3, "act", `<b style="font-size:11px">89–103</b><i>Actinoids</i>`, "ph");
+
+// legend: hover or focus a category to highlight it
+const legend = document.getElementById("legend");
+const dimExcept = k => tiles.forEach(t => t.classList.toggle("dim", k !== null && t.dataset.t !== k));
+Object.entries(CAT).forEach(([k, [label, col]]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.innerHTML = `<i style="--c:${col}"></i>${label}`;
+  b.onmouseenter = b.onfocus = () => dimExcept(k);
+  b.onmouseleave = b.onblur = () => dimExcept(null);
+  legend.append(b);
+});
+
+// search
+const q = document.getElementById("q");
+const matches = () => {
+  const s = q.value.trim().toLowerCase();
+  return s ? D.filter(e => e.name.toLowerCase().includes(s) || e.sym.toLowerCase() === s || String(e.z) === s) : [];
+};
+q.oninput = () => {
+  const m = new Set(matches());
+  tiles.forEach(t => t.classList.remove("dim"));
+  if (q.value.trim()) D.forEach(e => e.tile.classList.toggle("dim", !m.has(e)));
+};
+q.onkeydown = ev => { if (ev.key === "Enter") { const m = matches(); if (m.length) { q.blur(); openEl(m[0]); } } };
+
+// ---------- element popup ----------
+const modal = document.createElement("dialog");
+modal.className = "m";
+modal.onclick = ev => { if (ev.target === modal) modal.close(); };
+document.body.append(modal);
+let curZ = 1;
+
+function openEl(e) {
+  curZ = e.z;
+  const { c, shells, block } = config(e), col = CAT[e.t][1];
+  const n = Math.max(Math.round(e.mass) - e.z, 0);
+  const rad = i => (shells.length > 1 ? 34 + i * (110 / (shells.length - 1)) : 70);
+  const svg = shells.map((k, i) => {
+    const dots = Array.from({ length: k }, (_, j) => {
+      const a = (2 * Math.PI * j) / k;
+      return `<circle cx="${150 + rad(i) * Math.cos(a)}" cy="${150 + rad(i) * Math.sin(a)}" r="3.6" fill="#f5f5f5"/>`;
+    }).join("");
+    const [f, t] = i % 2 ? [360, 0] : [0, 360];
+    return `<circle class="orb" cx="150" cy="150" r="${rad(i)}"/><g>${dots}<animateTransform attributeName="transform" type="rotate" from="${f} 150 150" to="${t} 150 150" dur="${12 + i * 6}s" repeatCount="indefinite"/></g>`;
+  }).join("");
+  const cfg = ORD.filter(o => c[o]).map(o => `${o}<sup>${c[o]}</sup>`).join(" ");
+  const f = (a, b, w) => `<div${w ? ' class="w"' : ""}><dt>${a}</dt><dd>${b}</dd></div>`;
+  const inner = e.z >= 57 && e.z <= 71 || e.z >= 89 && e.z <= 103;
+  modal.style.setProperty("--c", col);
+  modal.innerHTML = `
+    <div class="dh">
+      <div class="badge"><small>${e.z}</small>${e.sym}</div>
+      <div class="grow"><h2>${e.name}</h2><p class="sub">${CAT[e.t][0]}</p></div>
+      <button class="x" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="db"><div class="cols">
+      <div><svg viewBox="0 0 300 300" aria-hidden="true">${svg}<circle cx="150" cy="150" r="22" fill="#121212" stroke="#f5f5f5" stroke-width="1.5"/>
+        <text x="150" y="150" dy=".35em" text-anchor="middle" fill="#f5f5f5" font-size="18" font-weight="600">${e.sym}</text></svg>
+        <div class="tags"><span>${e.z} p⁺</span><span>${n} n⁰</span><span>${e.z} e⁻</span></div></div>
+      <dl class="facts">
+        ${f("Atomic number", e.z)}${f("Atomic mass", e.mass)}
+        ${f("Group", inner ? "—" : e.col)}${f("Period", pos(e.z)[0] > 7 ? (e.z < 80 ? 6 : 7) : pos(e.z)[0])}
+        ${f("Block", block + "-block")}${f("Shells", shells.join(", "))}
+        ${f("Configuration", cfg, 1)}
+      </dl>
+    </div></div>
+    <div class="solve"><span>Open in Solver</span>${Object.keys(tabs).map(t => `<button type="button" data-tab="${t}">${t}</button>`).join("")}</div>
+    <div class="df">
+      <button class="btn ghost" type="button" data-d="-1" ${e.z === 1 ? "disabled" : ""}>← ${e.z > 1 ? byZ[e.z - 1].sym : ""}</button>
+      <button class="btn ghost" type="button" data-d="1" ${e.z === D.length ? "disabled" : ""}>${e.z < D.length ? byZ[e.z + 1].sym : ""} →</button>
+    </div>`;
+  modal.querySelector(".x").onclick = () => modal.close();
+  modal.querySelectorAll("[data-tab]").forEach(b => (b.onclick = () => { modal.close(); openSolver(e.sym, b.dataset.tab); }));
+  modal.querySelectorAll("[data-d]").forEach(b => (b.onclick = () => openEl(byZ[curZ + +b.dataset.d])));
+  if (!modal.open) modal.showModal();
+}
+modal.addEventListener("keydown", ev => {
+  if (ev.key === "ArrowLeft" && curZ > 1) openEl(byZ[curZ - 1]);
+  if (ev.key === "ArrowRight" && curZ < D.length) openEl(byZ[curZ + 1]);
+});
+
+// ---------- solver ----------
+const NA = 6.02214076e23, R = 0.082057;
+const sci = x => { if (!Number.isFinite(x)) return "—"; const [m, e] = x.toExponential(5).split("e"); return Math.abs(+e) < 5 ? fmt(x) : `${+m} × 10<sup>${+e}</sup>`; };
+const fmt = x => (Number.isFinite(x) ? String(Number(x.toPrecision(6))) : "—");
+
+function parse(f) {
+  const s = f.replace(/[\[{]/g, "(").replace(/[\]}]/g, ")");
+  let i = 0;
+  const num = () => { const d = /^\d+/.exec(s.slice(i)); if (!d) return 1; i += d[0].length; return +d[0]; };
+  function grp() {
+    const m = {};
+    while (i < s.length && s[i] !== ")") {
+      if (s[i] === "(") {
+        i++; const g = grp(); i++; const k = num();
+        for (const x in g) m[x] = (m[x] || 0) + g[x] * k;
+      } else {
+        const e = /^[A-Z][a-z]?/.exec(s.slice(i));
+        if (!e) throw Error(`Unexpected "${s[i]}"`);
+        if (!MASS[e[0]]) throw Error(`Unknown element ${e[0]}`);
+        i += e[0].length; m[e[0]] = (m[e[0]] || 0) + num();
+      }
+    }
+    return m;
+  }
+  const r = grp();
+  if (i < s.length) throw Error("Unmatched )");
+  return r;
+}
+function comp(formula) {   // supports hydrates: CuSO4·5H2O
+  const total = {};
+  formula.replace(/\s/g, "").split(/[·•*.]/).forEach(part => {
+    const k = +(/^\d+/.exec(part) || [1])[0];
+    const m = parse(part.replace(/^\d+/, ""));
+    for (const e in m) total[e] = (total[e] || 0) + m[e] * k;
+  });
+  return total;
+}
+const molar = c => Object.keys(c).reduce((s, e) => s + c[e] * MASS[e], 0);
+
+function balance(eq) {
+  const [l, r] = eq.split(/->|=>|→|=/);
+  if (!r) throw Error("Use the form  A + B -> C + D");
+  const side = s => s.split("+").map(x => x.trim()).filter(Boolean);
+  const L = side(l), sp = [...L, ...side(r)], n = sp.length;
+  const cs = sp.map(comp), els = [...new Set(cs.flatMap(Object.keys))];
+  const A = els.map(e => cs.map((c, j) => (c[e] || 0) * (j < L.length ? 1 : -1)));
+  const piv = []; let row = 0;
+  for (let col = 0; col < n && row < A.length; col++) {
+    let p = row;
+    for (let i = row; i < A.length; i++) if (Math.abs(A[i][col]) > Math.abs(A[p][col])) p = i;
+    if (Math.abs(A[p][col]) < 1e-9) continue;
+    [A[row], A[p]] = [A[p], A[row]];
+    const d = A[row][col]; A[row] = A[row].map(x => x / d);
+    A.forEach((rw, i) => { if (i !== row) { const f = rw[col]; A[i] = rw.map((x, k) => x - f * A[row][k]); } });
+    piv.push(col); row++;
+  }
+  const free = [...Array(n).keys()].filter(c => !piv.includes(c));
+  if (free.length !== 1) throw Error("This equation can't be balanced uniquely");
+  const x = Array(n).fill(0); x[free[0]] = 1;
+  piv.forEach((c, i) => (x[c] = -A[i][free[0]]));
+  for (let k = 1; k <= 200; k++) {
+    const y = x.map(v => v * k);
+    if (y.every(v => Math.abs(v - Math.round(v)) < 1e-6)) {
+      if (y.some(v => Math.round(v) <= 0)) break;
+      const t = j => (Math.round(y[j]) > 1 ? Math.round(y[j]) : "") + sp[j];
+      return sp.map((_, j) => j).reduce((o, j) => o + (j === L.length ? " → " : j ? " + " : "") + t(j), "");
+    }
+  }
+  throw Error("This equation can't be balanced");
+}
+
+class Wait extends Error {}   // "not ready yet" message, shown muted instead of as an error
+
+const eqn = (fields, f, formula, note, samples) => ({
+  fields, formula, note, samples, hint: "Fill in the known values and leave one blank.",
+  run: v => {
+    const blank = fields.filter(([id]) => v[id] === "");
+    if (blank.length > 1) throw new Wait(`Fill in ${blank.length - 1} more field${blank.length > 2 ? "s" : ""}, leave one blank.`);
+    if (blank.length < 1) throw Error("Leave exactly one field blank to solve for it");
+    const nums = {}; fields.forEach(([id]) => (nums[id] = +v[id]));
+    if (fields.some(([id]) => id in nums && v[id] !== "" && isNaN(nums[id]))) throw Error("Use numbers only");
+    return `<p class="big">${blank[0][1]} = ${fmt(f(nums)[blank[0][0]])}</p>`;
+  }
+});
+
+const tabs = {
+  "Molar mass": {
+    formula: "M = Σ (atoms × atomic mass)",
+    note: "Capitalise element symbols. Use ( ) for groups and · for hydrates.",
+    samples: [{ formula: "Ca(OH)2" }, { formula: "CuSO4·5H2O" }],
+    fields: [["formula", "Formula", "Ca(OH)2  or  CuSO4·5H2O"]],
+    run: v => {
+      if (!v.formula) throw new Wait("Type a formula to see its molar mass.");
+      const c = comp(v.formula), M = molar(c);
+      return `<p class="big">${fmt(M)} g/mol</p><table>` + Object.keys(c).map(e =>
+        `<tr><td>${e} × ${c[e]}</td><td>${fmt(c[e] * MASS[e])} g</td><td>${fmt(c[e] * MASS[e] / M * 100)} %</td></tr>`).join("") + "</table>";
+    }
+  },
+  "Moles": {
+    formula: "n = m ÷ M<br>N = n × 6.022×10²³",
+    note: "Fill in the formula and ONE of mass, moles or particles.",
+    samples: [{ formula: "H2O", mass: "36" }, { formula: "NaCl", particles: "3.01e23" }],
+    fields: [["formula", "Formula", "H2O"], ["mass", "Mass (g)", ""], ["moles", "Moles (mol)", ""], ["particles", "Particles", "e.g. 1.2e24"]],
+    run: v => {
+      if (!v.formula) throw new Wait("Type a formula, then one known value.");
+      const M = molar(comp(v.formula));
+      const n = v.moles !== "" ? +v.moles : v.mass !== "" ? v.mass / M : v.particles !== "" ? v.particles / NA : NaN;
+      if (v.moles === "" && v.mass === "" && v.particles === "") throw new Wait("Now fill in one of mass, moles or particles.");
+      if (isNaN(n)) throw Error("Use numbers only");
+      return `<table><tr><td>Molar mass</td><td>${fmt(M)} g/mol</td></tr><tr><td>Mass</td><td>${fmt(n * M)} g</td></tr>` +
+        `<tr><td>Moles</td><td>${fmt(n)} mol</td></tr><tr><td>Particles</td><td>${sci(n * NA)}</td></tr></table>`;
+    }
+  },
+  "Balance": {
+    formula: "A + B → C + D",
+    note: "Write the reactants and products with -> between them. Charges aren't supported.",
+    samples: [{ eq: "Fe + O2 -> Fe2O3" }, { eq: "C3H8 + O2 -> CO2 + H2O" }],
+    fields: [["eq", "Equation", "Fe + O2 -> Fe2O3"]],
+    run: v => { if (!v.eq) throw new Wait("Type an equation to balance it."); if (!/->|=>|→|=/.test(v.eq) || !v.eq.split(/->|=>|→|=/)[1].trim()) throw new Wait("Add the products after ->  to finish the equation."); return `<p class="big">${balance(v.eq)}</p>`; }
+  },
+  "Gas law": eqn([["P", "Pressure (atm)"], ["V", "Volume (L)"], ["n", "Moles (mol)"], ["T", "Temperature (K)"]],
+    v => ({ P: v.n * R * v.T / v.V, V: v.n * R * v.T / v.P, n: v.P * v.V / (R * v.T), T: v.P * v.V / (v.n * R) }),
+    "PV = nRT", "R = 0.08206 L·atm/(mol·K). Temperature must be in kelvin (K = °C + 273.15).",
+    [{ P: "", V: "10", n: "1", T: "273.15" }, { P: "2", V: "", n: "0.5", T: "300" }]),
+  "Molarity": eqn([["M", "Molarity (mol/L)"], ["n", "Moles (mol)"], ["V", "Volume (L)"]],
+    v => ({ M: v.n / v.V, n: v.M * v.V, V: v.n / v.M }),
+    "M = n ÷ V", "Volume must be in litres.",
+    [{ M: "", n: "0.5", V: "2" }, { M: "1.5", n: "3", V: "" }]),
+  "Dilution": eqn([["M1", "M1 (start)"], ["V1", "V1 (start)"], ["M2", "M2 (end)"], ["V2", "V2 (end)"]],
+    v => ({ M1: v.M2 * v.V2 / v.V1, V1: v.M2 * v.V2 / v.M1, M2: v.M1 * v.V1 / v.V2, V2: v.M1 * v.V1 / v.M2 }),
+    "M₁V₁ = M₂V₂", "Use the same volume unit for V1 and V2.",
+    [{ M1: "2", V1: "0.1", M2: "0.5", V2: "" }, { M1: "", V1: "0.05", M2: "0.1", V2: "0.25" }])
+};
+
+// ---------- solver popup ----------
+const dlg = document.createElement("dialog");
+dlg.className = "solver";
+dlg.innerHTML = `<div class="dh"><div class="grow"><h2>Solver</h2><p class="sub">Chemistry calculations with worked guidance</p></div>
+  <button class="x" type="button" aria-label="Close">×</button></div>
+  <nav class="tabs" aria-label="Calculators"></nav>
+  <div class="db"><div class="guide"></div><form autocomplete="off"><p class="hint"></p><div class="fields"></div></form><div class="out" aria-live="polite"></div></div>`;
+document.body.append(dlg);
+const nav = dlg.querySelector("nav"), form = dlg.querySelector("form"), fieldsEl = form.querySelector(".fields"),
+  hint = form.querySelector(".hint"), guide = dlg.querySelector(".guide"), out = dlg.querySelector(".out");
+let cur = "Molar mass";
+const EMPTY = `<p class="mut">The result appears here.</p>`;
+
+function solve() {
+  const v = {};
+  tabs[cur].fields.forEach(([id]) => (v[id] = form.elements[id].value.trim()));
+  if (Object.values(v).every(x => x === "")) { out.innerHTML = EMPTY; return; }
+  try { out.innerHTML = tabs[cur].run(v); }
+  catch (e) { out.innerHTML = e instanceof Wait ? `<p class="mut">${e.message}</p>` : `<p class="err">${e.message}</p>`; }
+}
+function show(name) {
+  cur = name;
+  const t = tabs[name];
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.textContent === name));
+  guide.innerHTML = `<div class="row"><code>${t.formula}</code><span class="samples"><button class="btn ghost" type="button" data-s="0">Sample 1</button><button class="btn ghost" type="button" data-s="1">Sample 2</button></span></div><p>${t.note}</p>`;
+  hint.textContent = t.hint || "";
+  hint.hidden = !t.hint;
+  const wide = t.fields.length === 1;
+  fieldsEl.innerHTML = t.fields.map(([id, label, ph]) =>
+    `<label class="${wide || id === "formula" || id === "particles" ? "w" : ""}">${label}<input name="${id}" placeholder="${ph || ""}" inputmode="${id === "formula" || id === "eq" ? "text" : "decimal"}"></label>`).join("");
+  out.innerHTML = EMPTY;
+  guide.querySelectorAll("[data-s]").forEach(b => (b.onclick = () => {
+    const s = t.samples[+b.dataset.s];
+    t.fields.forEach(([id]) => (form.elements[id].value = s[id] ?? ""));
+    solve();
+  }));
+}
+Object.keys(tabs).forEach(name => {
+  const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+  b.onclick = () => show(name);
+  nav.append(b);
+});
+form.oninput = solve;
+form.onsubmit = ev => { ev.preventDefault(); solve(); };
+document.getElementById("open-solver").onclick = () => dlg.showModal();
+// open the solver from an element popup: molar mass of that element, already filled in
+function openSolver(sym, tab = "Molar mass") {
+  show(tab);
+  if (tab === "Molar mass" || tab === "Moles") form.elements.formula.value = sym;
+  if (tab === "Balance") form.elements.eq.value = sym + " + ";
+  solve();
+  dlg.showModal();
+}
+dlg.querySelector(".x").onclick = () => dlg.close();
+dlg.onclick = ev => { if (ev.target === dlg) dlg.close(); };
+show(cur);
+</script>
+</body>
+</html>
